@@ -271,7 +271,7 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
     <div class="personal-text">
       <p class="eyebrow">${esc(t.personal.eyebrow)}</p>
       <h2 id="personal-title">${esc(t.personal.heading)}</h2>
-      <p>${esc(t.personal.text)}</p>
+      ${t.personal.text.map((p) => `<p>${esc(p)}</p>`).join('')}
     </div>
     ${pixel('heart', 'deco deco-corner', 4)}
   </section>

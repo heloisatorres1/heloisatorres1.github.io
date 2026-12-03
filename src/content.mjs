@@ -37,12 +37,15 @@ export const LOCALES = {
       jobs: [
         { company: 'Fortis Games', role: 'Test Lead', dates: 'Mar 2022 – Nov 2026', start: '2022-03', end: '2026-11', summary: 'Led internal and external QA teams, defined test strategy and supported releases with clear evidence.', highlights: [
           'Led internal and external QA teams (6+ testers) and vendors, managing two game projects at once.',
+          'Worked on singleplayer and multiplayer games for mobile and PC, from development to soft launch.',
           'Defined test strategy and plans: functional, regression, smoke, exploratory, performance and telemetry testing on Unity, Godot and web games (PC and mobile).',
           'Built a CI smoke test and Playwright, Unity and Godot automations, plus GitHub Actions and Zapier workflows for TestRail test plans, Slack-to-ClickUp bug reports and QA alerts.',
           'Delivered weekly and delivery reports, and mentored testers on their career growth.',
         ] },
         { company: 'Oktagon Games', role: 'Assistant QA (Lead)', dates: 'Jan 2020 – Mar 2022', start: '2020-01', end: '2022-03', summary: 'Tested games from development to launch, contributing test cases, exploratory testing and actionable bug reports.', highlights: [
           'Supported QA on the live title Magic: Puzzle Quest and on Rapala Fishing, PIGGY: Hunt and Mini Golf: Battle Royale, from development to launch.',
+          'Worked on singleplayer and multiplayer games for mobile and PC, including live ops games.',
+          'Worked as QA lead on some games, from development to release.',
           'Ran exploratory, regression and smoke testing on PC (Windows, macOS) and mobile, contributing test cases and bug reports in Agile teams.',
         ] },
         { company: 'Veltec Soluções Tecnológicas', role: 'IT Intern', dates: 'Dec 2018 – Dec 2019', start: '2018-12', end: '2019-12' },
@@ -69,9 +72,9 @@ export const LOCALES = {
     skills: {
       heading: 'Skills & tools',
       groups: [
-        ['QA & leadership', ['Test strategy & planning', 'Test case design', 'Risk management', 'Release tracking', 'Vendor management', 'Mentoring', 'Agile (Scrum, Kanban)']],
-        ['Testing', ['Functional', 'Regression', 'Smoke', 'Exploratory', 'Performance', 'Telemetry', 'API']],
-        ['Automation & AI', ['Playwright', 'TypeScript', 'Postman', 'Unity', 'Godot', 'GitHub Actions', 'Git', 'Zapier', 'AI-assisted testing', 'MCP']],
+        ['QA & leadership', ['Test strategy & planning', 'Test case design', 'Bug reporting', 'Root cause analysis', 'Risk management', 'Release tracking', 'Vendor management', 'Mentoring', 'Agile (Scrum, Kanban)']],
+        ['Testing', ['Functional', 'Regression', 'Smoke', 'Exploratory', 'End-to-end', 'Performance', 'Telemetry', 'API', 'Accessibility', 'Cross-browser', 'BDD (Gherkin)']],
+        ['Automation & AI', ['Playwright', 'TypeScript', 'Postman', 'Newman', 'Allure', 'axe', 'Unity', 'Godot', 'CI/CD', 'GitHub Actions', 'Git', 'Zapier', 'AI-assisted testing', 'Claude Code', 'MCP']],
         ['Test management', ['Jira', 'TestRail', 'QASE', 'Testmo', 'ClickUp', 'Slack', 'GitHub']],
         ['Platforms', ['Windows', 'macOS', 'iOS', 'Android', 'Web']],
       ],
@@ -79,7 +82,11 @@ export const LOCALES = {
     personal: {
       eyebrow: 'Beyond QA',
       heading: 'A player first. A tester by curiosity.',
-      text: 'Games have been part of my life since childhood. That curiosity is still part of how I explore, learn and test.',
+      text: [
+        "I've been passionate about games and technology since I was a kid. I taught myself to use a computer and to play games, and that curiosity is still part of how I explore, learn and test.",
+        'Away from the screen, I love making things by hand: keychains with shrink paper and Hama beads, and my own nails, fake nails included. I also enjoy makeup and watching videos about it.',
+        'I love Pilates and swimming too. I learned to swim as an adult, and it was one of the best things I ever did.',
+      ],
       lunaAlt: "Luna, Heloisa's brown dog, looking up at the camera",
     },
     how: {
@@ -190,12 +197,15 @@ export const LOCALES = {
       jobs: [
         { company: 'Fortis Games', role: 'Test Lead', dates: 'mar. 2022 – nov. 2026', start: '2022-03', end: '2026-11', summary: 'Liderei equipes internas e externas de QA, defini estratégias de teste e apoiei entregas com evidências claras.', highlights: [
           'Liderei times de QA internos e externos (6+ testers) e fornecedores, gerenciando dois projetos de jogos ao mesmo tempo.',
+          'Trabalhei em jogos singleplayer e multiplayer para mobile e PC, do desenvolvimento ao soft launch.',
           'Defini estratégias e planos de teste: testes funcionais, de regressão, smoke, exploratórios, de performance e de telemetria em jogos Unity, Godot e web (PC e mobile).',
           'Criei um smoke test em CI e automações com Playwright, Unity e Godot, além de fluxos com GitHub Actions e Zapier para planos de teste no TestRail, reportes de bugs do Slack para o ClickUp e alertas de QA.',
           'Entreguei relatórios semanais e de entrega, e fiz mentoria de testers no crescimento de carreira.',
         ] },
         { company: 'Oktagon Games', role: 'Assistant QA (Lead)', dates: 'jan. 2020 – mar. 2022', start: '2020-01', end: '2022-03', summary: 'Testei jogos do desenvolvimento ao lançamento, contribuindo com casos de teste, testes exploratórios e reportes de bugs claros.', highlights: [
           'Apoiei o QA no título live Magic: Puzzle Quest e em Rapala Fishing, PIGGY: Hunt e Mini Golf: Battle Royale, do desenvolvimento ao lançamento.',
+          'Trabalhei em jogos singleplayer e multiplayer para mobile e PC, incluindo jogos live ops.',
+          'Atuei como líder de QA em alguns jogos, do desenvolvimento ao lançamento.',
           'Executei testes exploratórios, de regressão e smoke em PC (Windows, macOS) e mobile, contribuindo com casos de teste e reportes de bugs em times ágeis.',
         ] },
         { company: 'Veltec Soluções Tecnológicas', role: 'Estagiária de TI', dates: 'dez. 2018 – dez. 2019', start: '2018-12', end: '2019-12' },
@@ -222,9 +232,9 @@ export const LOCALES = {
     skills: {
       heading: 'Competências e ferramentas',
       groups: [
-        ['QA e liderança', ['Estratégia e planejamento de testes', 'Desenho de casos de teste', 'Gestão de riscos', 'Acompanhamento de releases', 'Gestão de fornecedores', 'Mentoria', 'Ágil (Scrum, Kanban)']],
-        ['Testes', ['Funcionais', 'Regressão', 'Smoke', 'Exploratórios', 'Performance', 'Telemetria', 'API']],
-        ['Automação e IA', ['Playwright', 'TypeScript', 'Postman', 'Unity', 'Godot', 'GitHub Actions', 'Git', 'Zapier', 'Testes com apoio de IA', 'MCP']],
+        ['QA e liderança', ['Estratégia e planejamento de testes', 'Desenho de casos de teste', 'Reporte de bugs', 'Análise de causa raiz', 'Gestão de riscos', 'Acompanhamento de releases', 'Gestão de fornecedores', 'Mentoria', 'Ágil (Scrum, Kanban)']],
+        ['Testes', ['Funcionais', 'Regressão', 'Smoke', 'Exploratórios', 'End-to-end', 'Performance', 'Telemetria', 'API', 'Acessibilidade', 'Cross-browser', 'BDD (Gherkin)']],
+        ['Automação e IA', ['Playwright', 'TypeScript', 'Postman', 'Newman', 'Allure', 'axe', 'Unity', 'Godot', 'CI/CD', 'GitHub Actions', 'Git', 'Zapier', 'Testes com apoio de IA', 'Claude Code', 'MCP']],
         ['Gestão de testes', ['Jira', 'TestRail', 'QASE', 'Testmo', 'ClickUp', 'Slack', 'GitHub']],
         ['Plataformas', ['Windows', 'macOS', 'iOS', 'Android', 'Web']],
       ],
@@ -232,7 +242,11 @@ export const LOCALES = {
     personal: {
       eyebrow: 'Além do QA',
       heading: 'Jogadora desde criança. Curiosa por natureza.',
-      text: 'Os jogos fazem parte da minha vida desde a infância. Essa curiosidade continua presente na forma como exploro, aprendo e testo.',
+      text: [
+        'Sou apaixonada por jogos e tecnologia desde criança. Aprendi sozinha a usar o computador e a jogar, e essa curiosidade continua presente na forma como exploro, aprendo e testo.',
+        'Longe da tela, adoro criar coisas com as mãos: chaveiros com papel shrink e Hama beads, além de fazer as minhas unhas, inclusive postiças. Gosto ainda de maquiagem e de assistir a vídeos sobre o assunto.',
+        'Amo pilates e natação. Aprendi a nadar já adulta, e foi uma das melhores coisas que fiz.',
+      ],
       lunaAlt: 'Luna, a cachorra marrom da Heloisa, olhando para a câmera',
     },
     how: {

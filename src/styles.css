@@ -223,7 +223,8 @@ html:has(.game-dialog[open]) { overflow: hidden; }
 .tag-paw { position: static; fill: var(--plum); }
 .personal-text { border-left: 1px solid var(--line); padding-left: 44px; }
 .personal h2 { margin: 14px 0 10px; font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.4rem); }
-.personal-text p:last-child { font-size: 1.15rem; color: var(--ink-2); max-width: 36em; }
+.personal-text p:not(.eyebrow) { font-size: 1.15rem; color: var(--ink-2); max-width: 36em; }
+.personal-text p + p { margin-top: 12px; }
 .deco-corner { top: 40px; right: 0; fill: var(--coral-soft); }
 
 /* ---------- projects ---------- */
