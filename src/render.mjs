@@ -118,18 +118,21 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
         </ul>
       </div>`;
 
-  const gameChip = (title, videos) => {
-    const links = videos
-      .map((v, i) => {
-        const n = videos.length > 1 ? ` ${i + 1}` : '';
-        return `<a class="video-link" href="${v}" target="_blank" rel="noopener"><span>${esc(t.games.unreleased.video + n)}</span><span class="sr-only">: ${esc(title)} ${esc(t.projects.opensNew)}</span></a>`;
-      })
-      .join(' ');
+  // A card links to its clip; the page script opens it in the player window instead. The full videos are on YouTube.
+  const gameCard = ({ id, name, channel, videos }) => {
+    const media = `${base}media/games/${id}-${code}`;
+    const full = videos.map((v, i) => `<a class="game-full" href="${v}" target="_blank" rel="noopener"><span>${esc(t.games.full)}${videos.length > 1 ? ` (${i + 1})` : ''}</span><span class="sr-only">: ${esc(name)} ${esc(t.projects.opensNew)}</span></a>`).join('');
     return `
-        <li><span class="fg-name">${esc(title)}</span><span class="fg-links">${links}</span></li>`;
+        <li class="game-card">
+          <a class="game-open" href="${media}.mp4" data-name="${esc(name)}" data-channel="${esc(channel)}">
+            <video muted loop playsinline preload="none" width="1280" height="720" poster="${media}.webp" data-src="${media}.mp4" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
+            <span class="game-label"><span class="game-name">${esc(name)}</span><span class="game-watch">${esc(t.games.watch)}${icon('arrow', 'icon icon-sm')}</span></span>
+          </a>
+          <p class="game-links">${full}</p>
+        </li>`;
   };
-  const games = GAMES.map((g) => gameChip(g.name, g.videos)).join('');
-  const unreleasedGames = UNRELEASED_GAMES.map((g) => gameChip(t.games.unreleased.titles[g.id], g.videos)).join('');
+  const games = GAMES.map(gameCard).join('');
+  const unreleasedGames = UNRELEASED_GAMES.map((g) => gameCard({ ...g, name: t.games.unreleased.titles[g.id] })).join('');
 
   const fmtDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString(code, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   const news = NEWS.map((n) => `
@@ -222,7 +225,7 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
 
   <div class="wrap"><hr class="rule"></div>
 
-  <div class="wrap two-col">
+  <div class="wrap experience">
     <section id="experience" aria-labelledby="exp-title">
       <h2 id="exp-title">${esc(t.experience.heading)}</h2>
       <ol class="timeline">${jobs}
@@ -230,15 +233,23 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
       <p class="meta-line">${esc(t.experience.education)}</p>
       <p class="meta-line">${esc(t.experience.languages)}</p>
     </section>
-    <section class="games" aria-labelledby="games-title">
-      <h2 id="games-title">${esc(t.games.heading)}${pixel('sparkle', 'deco deco-inline')}</h2>
-      <ul class="game-chips with-videos">${games}</ul>
-      <p class="caption">${esc(t.games.caption)}</p>
-      <h2 class="games-more">${esc(t.games.unreleased.heading)}</h2>
-      <ul class="game-chips with-videos">${unreleasedGames}</ul>
-      <p class="caption">${esc(t.games.unreleased.caption)}</p>
-    </section>
   </div>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="wrap games" id="games" aria-labelledby="games-title">
+    <div class="games-head">
+      <h2 id="games-title">${esc(t.games.heading)}${pixel('sparkle', 'deco deco-inline')}</h2>
+      <button class="btn btn-ghost btn-sm" id="preview-toggle" type="button" data-pause="${esc(t.games.pause)}" data-play="${esc(t.games.play)}" hidden>${esc(t.games.pause)}</button>
+    </div>
+    <ul class="game-cards">${games}
+    </ul>
+    <p class="caption">${esc(t.games.caption)}</p>
+    <h2 class="games-more">${esc(t.games.unreleased.heading)}</h2>
+    <ul class="game-cards game-cards-3" id="unreleased-games">${unreleasedGames}
+    </ul>
+    <p class="caption">${esc(t.games.unreleased.caption)}</p>
+  </section>
 
   <div class="wrap"><hr class="rule"></div>
 
@@ -360,6 +371,80 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
   <div class="wrap fine-print">© 2026 Heloisa Oller Torres · ${esc(t.footer)}</div>
 </footer>
 
+<dialog class="game-dialog" id="game-dialog" aria-labelledby="game-dialog-title">
+  <div class="game-dialog-head">
+    <h2 id="game-dialog-title"></h2>
+    <button class="btn btn-ghost btn-sm" type="button">${esc(t.games.close)}</button>
+  </div>
+  <div class="game-player"></div>
+  <p class="game-dialog-foot">${esc(t.games.footage)}: <span class="game-channel"></span> (YouTube)</p>
+</dialog>
+
+<script>
+// Game cards: silent previews that play only while visible, and a window that plays the clip with sound controls.
+(function () {
+  var toggle = document.getElementById('preview-toggle');
+  var dialog = document.getElementById('game-dialog');
+  var videos = [].slice.call(document.querySelectorAll('.game-card video'));
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  var paused = reduced.matches;
+  var visible = new Set();
+  function sync() {
+    videos.forEach(function (v) {
+      if (paused || dialog.open || !visible.has(v)) return v.pause();
+      if (!v.getAttribute('src')) v.src = v.dataset.src;
+      v.muted = true;
+      v.play().catch(function () {}); // Autoplay blocked: the still image stays.
+    });
+    toggle.textContent = paused ? toggle.dataset.play : toggle.dataset.pause;
+  }
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { visible[e.isIntersecting ? 'add' : 'delete'](e.target); });
+      sync();
+    }, { threshold: 0.2 });
+    videos.forEach(function (v) { observer.observe(v); });
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () { paused = !paused; sync(); });
+    reduced.addEventListener('change', function () { paused = reduced.matches; sync(); });
+    sync();
+  }
+
+  if (!dialog.showModal) return; // Old browser: the cards stay plain links to the clips.
+  var player = dialog.querySelector('.game-player');
+  var opener = null;
+  document.querySelectorAll('a.game-open').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      opener = a;
+      dialog.querySelector('h2').textContent = a.dataset.name;
+      dialog.querySelector('.game-channel').textContent = a.dataset.channel;
+      var video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.muted = true; // Starts silent, like the previews; the visitor turns the sound on.
+      video.volume = 0.4;
+      video.poster = a.querySelector('video').poster;
+      video.setAttribute('aria-label', a.dataset.name);
+      video.src = a.href;
+      player.replaceChildren(video);
+      if (!reduced.matches) video.play().catch(function () {});
+      dialog.showModal();
+      sync();
+    });
+  });
+  dialog.querySelector('button').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', function () {
+    var video = player.querySelector('video');
+    if (video) video.pause();
+    player.replaceChildren();
+    if (opener) opener.focus({ preventScroll: true });
+    sync();
+  });
+})();
+</script>
 <script>
 (function () {
   var KEY = 'lang-switch-position';

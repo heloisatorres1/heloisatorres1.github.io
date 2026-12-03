@@ -52,7 +52,13 @@ export const LOCALES = {
     },
     games: {
       heading: 'Games I worked on',
-      caption: 'QA contributions at Oktagon Games.',
+      caption: 'QA contributions at Oktagon Games. Short edits of gameplay published on YouTube; each clip credits its channel.',
+      watch: 'Watch gameplay',
+      full: 'Full video on YouTube',
+      footage: 'Footage',
+      pause: 'Pause previews',
+      play: 'Play previews',
+      close: 'Close',
       unreleased: {
         heading: "Unreleased games I've worked on",
         caption: 'Soft-launch gameplay (US and Philippines), recorded and published on YouTube by players.',
@@ -199,7 +205,13 @@ export const LOCALES = {
     },
     games: {
       heading: 'Jogos em que trabalhei',
-      caption: 'Contribuições em QA na Oktagon Games.',
+      caption: 'Contribuições em QA na Oktagon Games. Edições curtas de gameplay publicado no YouTube; cada vídeo credita o canal.',
+      watch: 'Ver gameplay',
+      full: 'Vídeo completo no YouTube',
+      footage: 'Imagens',
+      pause: 'Pausar prévias',
+      play: 'Reproduzir prévias',
+      close: 'Fechar',
       unreleased: {
         heading: 'Jogos não lançados em que trabalhei',
         caption: 'Gameplay do soft launch (EUA e Filipinas), gravado e publicado no YouTube por jogadores.',
@@ -370,14 +382,15 @@ export const FEATURED = {
 
 /** Games that never launched: public soft-launch videos recorded by players. */
 export const UNRELEASED_GAMES = [
-  { id: 'puzzle', videos: ['https://www.youtube.com/watch?v=ZZBXlmXTDW0', 'https://www.youtube.com/watch?v=-BRBnRRSQvc'] },
-  { id: 'merge', videos: ['https://www.youtube.com/watch?v=BApe6Zl8mME'] },
-  { id: 'cozy', videos: ['https://www.youtube.com/watch?v=f2-LVetj1Wk', 'https://www.youtube.com/watch?v=R78yAwdtm6c'] },
+  { id: 'puzzle', channel: 'Ms Veronica', videos: ['https://www.youtube.com/watch?v=ZZBXlmXTDW0', 'https://www.youtube.com/watch?v=-BRBnRRSQvc'] },
+  { id: 'merge', channel: 'Zy Mobile Gameplay', videos: ['https://www.youtube.com/watch?v=BApe6Zl8mME'] },
+  { id: 'cozy', channel: 'Zy Mobile Gameplay, Ryo', videos: ['https://www.youtube.com/watch?v=f2-LVetj1Wk', 'https://www.youtube.com/watch?v=R78yAwdtm6c'] },
 ];
 
+/** Released games. Clips of every game: public/media/games/<id>-<locale>.mp4, with a still image in .webp. */
 export const GAMES = [
-  { name: 'Magic: Puzzle Quest', videos: ['https://www.youtube.com/watch?v=z_B99mEf5Zk'] },
-  { name: 'Rapala Fishing', videos: ['https://www.youtube.com/watch?v=Uuffq-Fij14'] },
-  { name: 'PIGGY: Hunt', videos: ['https://www.youtube.com/watch?v=a4qJW4LxRMQ'] },
-  { name: 'Mini Golf: Battle Royale', videos: ['https://www.youtube.com/watch?v=Y_Ur2J1Ey18'] },
+  { id: 'magic-puzzle-quest', name: 'Magic: Puzzle Quest', channel: 'Magic: The Gathering - Puzzle Quest', videos: ['https://www.youtube.com/watch?v=z_B99mEf5Zk'] },
+  { id: 'rapala-fishing', name: 'Rapala Fishing', channel: 'Kopral Oneng', videos: ['https://www.youtube.com/watch?v=Uuffq-Fij14'] },
+  { id: 'piggy-hunt', name: 'PIGGY: Hunt', channel: 'NightWingz246', videos: ['https://www.youtube.com/watch?v=a4qJW4LxRMQ'] },
+  { id: 'mini-golf', name: 'Mini Golf: Battle Royale', channel: 'Rob Strand', videos: ['https://www.youtube.com/watch?v=Y_Ur2J1Ey18'] },
 ];

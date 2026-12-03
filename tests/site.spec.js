@@ -193,3 +193,103 @@ test('automation demo: the video loads and the Playwright report opens @subpath'
   await expect(report.getByText('Player completes a Medium level (Flowers, level 1)')).toBeVisible();
   await expect(report.getByText('Passed').first()).toBeVisible();
 });
+
+/* ---------- game cards ---------- */
+
+for (const l of [
+  { path: 'en/', suffix: 'en', pause: 'Pause previews', play: 'Play previews', close: 'Close' },
+  { path: 'pt-BR/', suffix: 'pt-BR', pause: 'Pausar prévias', play: 'Reproduzir prévias', close: 'Fechar' },
+]) {
+  test(`games: 7 cards whose gameplay clips play, with nothing loaded from YouTube (${l.suffix}) @subpath`, async ({ page, request }) => {
+    const youtube = [];
+    page.on('request', (r) => { if (/youtube|ytimg|googlevideo/.test(r.url())) youtube.push(r.url()); });
+    await page.goto(l.path);
+    const cards = page.locator('.game-card');
+    await expect(cards).toHaveCount(7);
+    for (const card of await cards.all()) {
+      await card.scrollIntoViewIfNeeded();
+      const video = card.locator('video');
+      await expect.poll(() => video.evaluate((v) => !v.paused && v.muted && v.currentTime > 0 && v.duration > 20), { timeout: 15_000 }).toBe(true);
+      for (const url of await video.evaluate((v) => [v.currentSrc, v.poster])) expect((await request.get(url)).status(), url).toBe(200);
+    }
+    await expect(page.locator(`.game-card video[poster$="-${l.suffix}.webp"]`)).toHaveCount(7);
+    expect(youtube).toEqual([]);
+  });
+
+  test(`games: a card opens its clip in a window; Escape and Close stop it and return focus (${l.suffix}) @mobile`, async ({ page }) => {
+    await page.goto(l.path);
+    const open = page.locator('.game-open');
+    await expect(open).toHaveCount(7);
+    const dialog = page.locator('#game-dialog');
+    for (const [i, how] of [[0, 'Escape'], [6, 'Close']]) {
+      await open.nth(i).click();
+      await expect(dialog).toBeVisible();
+      await expect(dialog.getByRole('heading')).toHaveText(await open.nth(i).getAttribute('data-name'));
+      const video = dialog.locator('video');
+      await expect(video).toHaveAttribute('src', new RegExp(`media/games/.*-${l.suffix}\\.mp4$`));
+      await expect.poll(() => video.evaluate((v) => v.currentTime > 0 && v.muted && v.controls)).toBe(true);
+      if (how === 'Escape') await page.keyboard.press('Escape');
+      else await dialog.getByRole('button', { name: l.close }).click();
+      await expect(dialog).toBeHidden();
+      await expect(dialog.locator('video')).toHaveCount(0);
+      await expect(open.nth(i)).toBeFocused();
+    }
+  });
+
+  test(`games: the button pauses and restarts the previews (${l.suffix})`, async ({ page }) => {
+    await page.goto(l.path);
+    const video = page.locator('.game-card video').first();
+    await video.scrollIntoViewIfNeeded();
+    await expect.poll(() => video.evaluate((v) => v.paused)).toBe(false);
+    await page.getByRole('button', { name: l.pause }).click();
+    await expect.poll(() => video.evaluate((v) => v.paused)).toBe(true);
+    await page.getByRole('button', { name: l.play }).click();
+    await expect.poll(() => video.evaluate((v) => v.paused)).toBe(false);
+  });
+}
+
+test('games: previews start paused with reduced motion, and can still be started', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('en/');
+  const video = page.locator('.game-card video').first();
+  await video.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  expect(await video.evaluate((v) => v.paused)).toBe(true);
+  await page.getByRole('button', { name: 'Play previews' }).click();
+  await expect.poll(() => video.evaluate((v) => v.paused)).toBe(false);
+});
+
+test('games: Ctrl+click on a card does not open the window', async ({ page }) => {
+  await page.goto('en/');
+  await page.locator('.game-open').first().click({ modifiers: ['ControlOrMeta'] });
+  await page.waitForTimeout(300);
+  await expect(page.locator('#game-dialog')).toBeHidden();
+});
+
+test('games: unreleased games keep generic names and link all 5 full videos in a new tab', async ({ page }) => {
+  for (const path of ['en/', 'pt-BR/']) {
+    await page.goto(path);
+    const links = page.locator('#unreleased-games .game-full');
+    await expect(links).toHaveCount(5);
+    for (const a of await links.all()) {
+      await expect(a).toHaveAttribute('target', '_blank');
+    }
+  }
+});
+
+test('games: without JavaScript the cards link to their clips and there is no dead button', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto('en/');
+  await expect(page.locator('.game-open[href$=".mp4"]')).toHaveCount(7);
+  await expect(page.locator('.game-full[href^="https://www.youtube.com/watch"]')).toHaveCount(9);
+  await expect(page.locator('#preview-toggle')).toBeHidden();
+  await context.close();
+});
+
+test('games: the open player window has no serious accessibility violations', async ({ page }) => {
+  await page.goto('en/');
+  await page.locator('.game-open').first().click();
+  const { violations } = await new AxeBuilder({ page }).include('#game-dialog').withTags(['wcag2a', 'wcag2aa']).analyze();
+  expect(violations.filter((v) => ['critical', 'serious'].includes(v.impact)).map((v) => v.id)).toEqual([]);
+});
