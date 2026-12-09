@@ -109,6 +109,7 @@ export const LOCALES = {
       opensNew: '(opens in a new tab)',
       thumbAlt: (name) => `Screenshot of ${name}`,
       items: {
+        'midnight-clinic': { blurb: 'A cozy Unity game for phones and the browser: care for 30 magical visitors by dragging the right tool from the shelf. Designed and tested by me, built with Claude.', label: 'Game', tags: ['Unity', 'Mobile', 'Game design'], primary: 'Play on itch.io' },
         'pixel-swarm': { blurb: 'A playable puzzle game with QA built in, from game design and test strategy to reproducible bug evidence.', label: 'Game + QA', tags: ['Game design', 'Test strategy'], primary: 'Play demo' },
         'qa-workspace': { blurb: 'A QA workspace for findings, test runs and release recommendations backed by evidence.', label: 'Mock integrations', tags: ['Workflow design', 'Release decisions'], primary: 'View demo' },
         'performance-lab': { blurb: 'Explore performance sessions, synchronized telemetry and screenshots, comparisons and reports.', label: 'Simulated telemetry', tags: ['Performance analysis', 'Reporting'], primary: 'View demo' },
@@ -269,6 +270,7 @@ export const LOCALES = {
       opensNew: '(abre em nova aba)',
       thumbAlt: (name) => `Captura de tela de ${name}`,
       items: {
+        'midnight-clinic': { blurb: 'Um jogo aconchegante em Unity para celular e navegador: cuide de 30 visitantes mágicos arrastando a ferramenta certa da prateleira. Design e testes meus, desenvolvido com o Claude.', label: 'Jogo', tags: ['Unity', 'Mobile', 'Game design'], primary: 'Jogar no itch.io' },
         'pixel-swarm': { blurb: 'Um puzzle jogável com QA desde o início, do design e da estratégia de testes às evidências para reproduzir bugs.', label: 'Jogo + QA', tags: ['Game design', 'Estratégia de testes'], primary: 'Jogar demo' },
         'qa-workspace': { blurb: 'Um workspace de QA para reportes, execuções de testes e recomendações de release baseadas em evidências.', label: 'Integrações simuladas', tags: ['Design de fluxos', 'Decisões de release'], primary: 'Ver demo' },
         'performance-lab': { blurb: 'Explore sessões de performance, telemetria e capturas sincronizadas, comparações e relatórios.', label: 'Telemetria simulada', tags: ['Análise de performance', 'Relatórios'], primary: 'Ver demo' },
@@ -332,6 +334,7 @@ export const LOCALES = {
 
 /** Language-independent project data. Order follows the brief. */
 export const PROJECTS = [
+  { id: 'midnight-clinic', name: 'Midnight Clinic', demo: 'https://hiheloisa.itch.io/midnight-clinic', icon: 'star' },
   { id: 'pixel-swarm', name: 'Pixel Swarm', demo: 'https://heloisatorres1.github.io/pixel-swarm/', source: 'https://github.com/heloisatorres1/pixel-swarm', icon: 'star' },
   { id: 'qa-workspace', name: 'QA Workspace', demo: 'https://heloisatorres1.github.io/qa-workspace/', source: 'https://github.com/heloisatorres1/qa-workspace', icon: 'layers' },
   { id: 'performance-lab', name: 'Performance Lab', demo: 'https://heloisatorres1.github.io/performance-lab/', source: 'https://github.com/heloisatorres1/performance-lab', icon: 'chart' },
@@ -347,6 +350,13 @@ export const QA_SKILLS = {
 
 /** Latest updates, newest first (4 shown). Each entry must match something published in that project; an href starting with # points inside this page. */
 export const NEWS = [
+  {
+    date: '2026-12-08',
+    project: 'Midnight Clinic',
+    href: 'https://hiheloisa.itch.io/midnight-clinic',
+    en: { title: 'Midnight Clinic is out on itch.io', text: 'A cozy Unity game where you help a witch doctor care for 30 magical visitors. Play it in the browser or download it for Android.' },
+    'pt-BR': { title: 'Midnight Clinic lançado no itch.io', text: 'Um jogo aconchegante em Unity em que você ajuda um bruxo médico a cuidar de 30 visitantes mágicos. Jogue no navegador ou baixe para Android.' },
+  },
   {
     date: '2026-11-25',
     project: 'Pixel Swarm',

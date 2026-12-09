@@ -97,7 +97,7 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
             <p class="badges"><span class="badge badge-label">${icon(p.icon, 'icon icon-sm')}${esc(c.label)}</span>${c.tags.map((g) => `<span class="badge">${esc(g)}</span>`).join('')}</p>
             <p class="actions">
               ${ext(p.demo, c.primary, 'btn btn-primary btn-sm', null).replace('</span><span class="sr-only">', `</span>${icon('arrow', 'icon icon-after')}<span class="sr-only">`)}
-              ${ext(p.source, t.projects.source, 'btn btn-ghost btn-sm', 'code')}
+              ${p.source ? ext(p.source, t.projects.source, 'btn btn-ghost btn-sm', 'code') : ''}
             </p>
           </div>
         </article>`;
