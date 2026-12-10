@@ -293,3 +293,24 @@ test('games: the open player window has no serious accessibility violations', as
   const { violations } = await new AxeBuilder({ page }).include('#game-dialog').withTags(['wcag2a', 'wcag2aa']).analyze();
   expect(violations.filter((v) => ['critical', 'serious'].includes(v.impact)).map((v) => v.id)).toEqual([]);
 });
+
+for (const l of [{ path: '/en/', suffix: 'en', heading: 'What people I worked with say', translated: false,
+  orgs: { 'Kenneth Kwan': 'Previously at EA', 'Rodrigo Copello': 'Previously at PUGA Studios and Gazeus Games', 'Guilherme Evangelista Silva': 'Now at Epic Games', 'Camila Debiazzi': 'Now at Netflix' } },
+  { path: '/pt-BR/', suffix: 'pt-BR', heading: 'O que dizem sobre mim', translated: true,
+  orgs: { 'Kenneth Kwan': 'Antes na EA', 'Rodrigo Copello': 'Antes na PUGA Studios e na Gazeus Games', 'Guilherme Evangelista Silva': 'Hoje na Epic Games', 'Camila Debiazzi': 'Hoje na Netflix' } }]) {
+  test(`recommendations: 4 quotes with name, role and a link to LinkedIn (${l.suffix})`, async ({ page }) => {
+    await page.goto(l.path);
+    const section = page.locator('#recommendations');
+    await expect(section.getByRole('heading', { level: 2 })).toHaveText(l.heading);
+    const quotes = section.locator('figure.quote');
+    await expect(quotes).toHaveCount(4);
+    for (const [name, org] of Object.entries(l.orgs)) {
+      const q = quotes.filter({ hasText: name });
+      await expect(q.locator('.quote-org')).toHaveText(org);
+      await expect(q.locator('blockquote')).toHaveAttribute('lang', 'en');
+      await expect(q.locator('figcaption')).toContainText('Fortis Games');
+      await expect(q.locator('.quote-translation')).toHaveCount(l.translated ? 1 : 0);
+    }
+    await expect(section.locator('a[href$="/details/recommendations/"]')).toHaveAttribute('target', '_blank');
+  });
+}

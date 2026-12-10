@@ -314,3 +314,19 @@ html:has(.game-dialog[open]) { overflow: hidden; }
   html, html.smooth { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- recommendations ---------- */
+.recommendations { padding-block: 44px; }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
+.quote { margin: 0; padding: 22px 24px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--coral); border-radius: var(--radius); display: flex; flex-direction: column; gap: 12px; }
+.quote blockquote { margin: 0; font-style: italic; }
+.quote blockquote p { margin: 0; }
+.quote blockquote p::before { content: '“'; }
+.quote blockquote p::after { content: '”'; }
+.quote-translation { margin: 0; font-size: 0.92rem; color: var(--ink-2); }
+.quote-translation span { font-weight: 600; }
+.quote figcaption { margin-top: auto; color: var(--ink-2); font-size: 0.95rem; }
+.quote figcaption strong { color: var(--ink); font-family: var(--display); }
+.quotes-more { margin-top: 18px; }
+@media (max-width: 760px) { .quotes { grid-template-columns: 1fr; } }
+.quote-org { font-size: 0.85rem; font-style: italic; }

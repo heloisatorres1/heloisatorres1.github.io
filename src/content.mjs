@@ -53,6 +53,23 @@ export const LOCALES = {
       education: 'Systems Analysis and Development, Instituto Federal do Paraná (2017–2019) · ISTQB Certified Tester Foundation Level',
       languages: 'Portuguese (native) · English (fluent)',
     },
+    recommendations: {
+      eyebrow: 'Recommendations',
+      heading: 'What people I worked with say',
+      more: 'Read the full recommendations on LinkedIn',
+      roles: {
+        kenneth: 'QA Manager, Fortis Games',
+        rodrigo: 'Producer, Fortis Games',
+        guilherme: 'QA Manager, Oktagon Games and Fortis Games',
+        camila: 'Senior QA Lead, Fortis Games',
+      },
+      orgs: {
+        kenneth: 'Previously at EA',
+        rodrigo: 'Previously at PUGA Studios and Gazeus Games',
+        guilherme: 'Now at Epic Games',
+        camila: 'Now at Netflix',
+      },
+    },
     games: {
       heading: 'Games I worked on',
       caption: 'QA contributions at Oktagon Games. Short edits of gameplay published on YouTube; each clip credits its channel.',
@@ -214,6 +231,30 @@ export const LOCALES = {
       ],
       education: 'Análise e Desenvolvimento de Sistemas, Instituto Federal do Paraná (2017–2019) · ISTQB Certified Tester Foundation Level',
       languages: 'Português (nativo) · Inglês (fluente)',
+    },
+    recommendations: {
+      eyebrow: 'Recomendações',
+      heading: 'O que dizem sobre mim',
+      more: 'Leia as recomendações completas no LinkedIn',
+      translationLabel: 'Tradução livre:',
+      roles: {
+        kenneth: 'Gerente de QA, Fortis Games',
+        rodrigo: 'Produtor, Fortis Games',
+        guilherme: 'Gerente de QA, Oktagon Games e Fortis Games',
+        camila: 'Senior QA Lead, Fortis Games',
+      },
+      orgs: {
+        kenneth: 'Antes na EA',
+        rodrigo: 'Antes na PUGA Studios e na Gazeus Games',
+        guilherme: 'Hoje na Epic Games',
+        camila: 'Hoje na Netflix',
+      },
+      translations: {
+        kenneth: 'A Heloisa foi uma das profissionais de QA mais confiáveis com quem trabalhei na Fortis. Eu sempre podia contar com ela para assumir a responsabilidade e entregar um trabalho de alta qualidade, mesmo quando ela apoiava dois projetos de forma independente. … Ela foi uma das primeiras a adotar IA e automação de testes, experimentando novas abordagens em jogos Unity e jogos web.',
+        rodrigo: 'Tive o prazer de trabalhar de perto com ela na Fortis Games, onde colaborávamos com frequência no planejamento de releases e coordenávamos playtests internos, especialmente para funcionalidades multiplayer. Ela sempre demonstrou grande senioridade, equilibrando flexibilidade com avaliação cuidadosa de riscos, boas decisões e um cuidado genuíno com o seu time de QA. … Como produtor, sempre valorizei o quanto ela facilitava a nossa vida com comunicação clara, testes bem coordenados e documentação completa.',
+        guilherme: 'Ela sempre demonstrou dedicação, muita atenção aos detalhes e um sólido entendimento de processos. … A Heloisa é um ativo valioso para qualquer time, trazendo não só conhecimento técnico e uma abordagem estruturada ao trabalho, mas também uma mentalidade colaborativa e um compromisso genuíno em ajudar o time a ter sucesso.',
+        camila: 'A Heloisa é exatamente o que vejo quando penso em alguém que está prosperando, querendo crescer a cada passo e conseguindo. Ela é humilde e uma das pessoas mais gentis que já conheci. … Todo time teria sorte de tê-la, e as pessoas vão aprender muito com a Helo.',
+      },
     },
     games: {
       heading: 'Jogos em que trabalhei',
@@ -415,6 +456,17 @@ export const FEATURED = {
 };
 
 /** Games that never launched: public soft-launch videos recorded by players. */
+// Recommendations, quoted from LinkedIn exactly as written (cuts are marked with "…").
+export const RECOMMENDATIONS = {
+  url: 'https://www.linkedin.com/in/heloisa-torres-94250814a/details/recommendations/',
+  people: [
+    { id: 'kenneth', name: 'Kenneth Kwan', quote: 'Heloisa was one of the most reliable QA professionals I worked with at Fortis. I could always count on her to take ownership and deliver high-quality work, even when she was supporting two projects independently. … She was one of our earliest adopters of AI and test automation, experimenting with new approaches across both Unity and web-based games.' },
+    { id: 'rodrigo', name: 'Rodrigo Copello', quote: 'I had the pleasure of working closely with her at Fortis Games, where we regularly collaborated on release planning and coordinated internal playtests, especially for multiplayer features. She consistently demonstrated great seniority, balancing flexibility with thoughtful risk assessment, sound decision-making, and genuine care for her QA team. … As a producer, I always appreciated how much easier she made our lives through clear communication, well-coordinated testing, and thorough documentation.' },
+    { id: 'guilherme', name: 'Guilherme Evangelista Silva', quote: 'She has consistently demonstrated dedication, strong attention to detail, and a solid understanding of processes. … Heloisa is a valuable asset to any team, bringing not only technical knowledge and a structured approach to her work, but also a collaborative mindset and a genuine commitment to helping the team succeed.' },
+    { id: 'camila', name: 'Camila Debiazzi', quote: "Heloisa is exactly what I see when I think of someone thriving, wanting to grow in every step she takes, and succeeding at it. She's humble, and she's one of the kindest person I've ever met. … Every team would be lucky to have her and people will learn so much from Helo." },
+  ],
+};
+
 export const UNRELEASED_GAMES = [
   { id: 'puzzle', channel: 'Ms Veronica', videos: ['https://www.youtube.com/watch?v=ZZBXlmXTDW0', 'https://www.youtube.com/watch?v=-BRBnRRSQvc'] },
   { id: 'merge', channel: 'Zy Mobile Gameplay', videos: ['https://www.youtube.com/watch?v=BApe6Zl8mME'] },

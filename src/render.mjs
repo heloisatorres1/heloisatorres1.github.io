@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { DEMO, FEATURED, NEWS, UNRELEASED_GAMES, GAMES, LINKS, LOCALES, PROJECTS, QA_SKILLS } from './content.mjs';
+import { DEMO, FEATURED, NEWS, RECOMMENDATIONS, UNRELEASED_GAMES, GAMES, LINKS, LOCALES, PROJECTS, QA_SKILLS } from './content.mjs';
 
 // A fingerprint of the stylesheet, added to its URL so browsers fetch the new file after every change
 // instead of reusing a cached copy that no longer matches the page.
@@ -234,6 +234,21 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
       <p class="meta-line">${esc(t.experience.languages)}</p>
     </section>
   </div>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="wrap recommendations" id="recommendations" aria-labelledby="recs-title">
+    <p class="eyebrow">${esc(t.recommendations.eyebrow)}</p>
+    <h2 id="recs-title">${esc(t.recommendations.heading)}</h2>
+    <div class="quotes">${RECOMMENDATIONS.people.map((p) => `
+      <figure class="quote">
+        <blockquote lang="en"><p>${esc(p.quote)}</p></blockquote>${t.recommendations.translations ? `
+        <p class="quote-translation"><span>${esc(t.recommendations.translationLabel)}</span> ${esc(t.recommendations.translations[p.id])}</p>` : ''}
+        <figcaption><strong>${esc(p.name)}</strong><br>${esc(t.recommendations.roles[p.id])}<br><span class="quote-org">${esc(t.recommendations.orgs[p.id])}</span></figcaption>
+      </figure>`).join('')}
+    </div>
+    <p class="quotes-more"><a href="${esc(RECOMMENDATIONS.url)}" target="_blank" rel="noopener">${esc(t.recommendations.more)}</a></p>
+  </section>
 
   <div class="wrap"><hr class="rule"></div>
 
