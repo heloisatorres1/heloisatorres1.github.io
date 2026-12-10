@@ -109,6 +109,7 @@ export const LOCALES = {
       opensNew: '(opens in a new tab)',
       thumbAlt: (name) => `Screenshot of ${name}`,
       items: {
+        'cosplay-runway': { blurb: 'A Roblox dress-up game: each round spins a theme, players pick a character, build a cosplay from the Roblox catalog, walk the runway and vote with stars. In English and Portuguese, with 146 automated tests. Designed and tested by me, built with Claude.', label: 'Game', tags: ['Roblox', 'Multiplayer', 'Game design'], primary: 'Play on Roblox' },
         'midnight-clinic': { blurb: 'A cozy Unity game for phones and the browser: care for 30 magical visitors by dragging the right tool from the shelf. Designed and tested by me, built with Claude.', label: 'Game', tags: ['Unity', 'Mobile', 'Game design'], primary: 'Play on itch.io' },
         'pixel-swarm': { blurb: 'A playable puzzle game with QA built in, from game design and test strategy to reproducible bug evidence.', label: 'Game + QA', tags: ['Game design', 'Test strategy'], primary: 'Play demo' },
         'qa-workspace': { blurb: 'A QA workspace for findings, test runs and release recommendations backed by evidence.', label: 'Mock integrations', tags: ['Workflow design', 'Release decisions'], primary: 'View demo' },
@@ -270,6 +271,7 @@ export const LOCALES = {
       opensNew: '(abre em nova aba)',
       thumbAlt: (name) => `Captura de tela de ${name}`,
       items: {
+        'cosplay-runway': { blurb: 'Um jogo de moda no Roblox: cada rodada sorteia um tema, os jogadores escolhem um personagem, montam um cosplay com o catálogo do Roblox, desfilam na passarela e votam com estrelas. Em inglês e português, com 146 testes automatizados. Design e testes meus, desenvolvido com o Claude.', label: 'Jogo', tags: ['Roblox', 'Multiplayer', 'Game design'], primary: 'Jogar no Roblox' },
         'midnight-clinic': { blurb: 'Um jogo aconchegante em Unity para celular e navegador: cuide de 30 visitantes mágicos arrastando a ferramenta certa da prateleira. Design e testes meus, desenvolvido com o Claude.', label: 'Jogo', tags: ['Unity', 'Mobile', 'Game design'], primary: 'Jogar no itch.io' },
         'pixel-swarm': { blurb: 'Um puzzle jogável com QA desde o início, do design e da estratégia de testes às evidências para reproduzir bugs.', label: 'Jogo + QA', tags: ['Game design', 'Estratégia de testes'], primary: 'Jogar demo' },
         'qa-workspace': { blurb: 'Um workspace de QA para reportes, execuções de testes e recomendações de release baseadas em evidências.', label: 'Integrações simuladas', tags: ['Design de fluxos', 'Decisões de release'], primary: 'Ver demo' },
@@ -334,6 +336,7 @@ export const LOCALES = {
 
 /** Language-independent project data. Order follows the brief. */
 export const PROJECTS = [
+  { id: 'cosplay-runway', name: 'Cosplay Runway', demo: 'https://www.roblox.com/games/126519439547064', icon: 'star' },
   { id: 'midnight-clinic', name: 'Midnight Clinic', demo: 'https://hiheloisa.itch.io/midnight-clinic', icon: 'star' },
   { id: 'pixel-swarm', name: 'Pixel Swarm', demo: 'https://heloisatorres1.github.io/pixel-swarm/', source: 'https://github.com/heloisatorres1/pixel-swarm', icon: 'star' },
   { id: 'qa-workspace', name: 'QA Workspace', demo: 'https://heloisatorres1.github.io/qa-workspace/', source: 'https://github.com/heloisatorres1/qa-workspace', icon: 'layers' },
@@ -350,6 +353,13 @@ export const QA_SKILLS = {
 
 /** Latest updates, newest first (4 shown). Each entry must match something published in that project; an href starting with # points inside this page. */
 export const NEWS = [
+  {
+    date: '2026-12-10',
+    project: 'Cosplay Runway',
+    href: 'https://www.roblox.com/games/126519439547064',
+    en: { title: 'Cosplay Runway is live on Roblox', text: "My first Roblox game: dress up as a character from the round's theme, walk the runway and vote on everyone's cosplay. It has a wins leaderboard and a parkour to play while you wait." },
+    'pt-BR': { title: 'Passarela de Cosplay no ar no Roblox', text: 'Meu primeiro jogo no Roblox: vista-se como um personagem do tema da rodada, desfile na passarela e vote no cosplay de todo mundo. Tem ranking de vitórias e um parkour para jogar enquanto espera.' },
+  },
   {
     date: '2026-12-08',
     project: 'Midnight Clinic',
