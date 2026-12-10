@@ -295,9 +295,9 @@ test('games: the open player window has no serious accessibility violations', as
 });
 
 for (const l of [{ path: '/en/', suffix: 'en', heading: 'What people I worked with say', translated: false,
-  orgs: { 'Kenneth Kwan': 'Previously at EA', 'Rodrigo Copello': 'Previously at PUGA Studios and Gazeus Games', 'Guilherme Evangelista Silva': 'Now at Epic Games', 'Camila Debiazzi': 'Now at Netflix' } },
+  orgs: { 'Kenneth Kwan': 'Previously at EA', 'Rodrigo Copello': 'Previously at PUGA Studios and Gazeus Games', 'Guilherme Evangelista Silva': 'Now at Epic Games', 'Camila Debiazzi': 'Now at Netflix Games' } },
   { path: '/pt-BR/', suffix: 'pt-BR', heading: 'O que dizem sobre mim', translated: true,
-  orgs: { 'Kenneth Kwan': 'Antes na EA', 'Rodrigo Copello': 'Antes na PUGA Studios e na Gazeus Games', 'Guilherme Evangelista Silva': 'Hoje na Epic Games', 'Camila Debiazzi': 'Hoje na Netflix' } }]) {
+  orgs: { 'Kenneth Kwan': 'Antes na EA', 'Rodrigo Copello': 'Antes na PUGA Studios e na Gazeus Games', 'Guilherme Evangelista Silva': 'Hoje na Epic Games', 'Camila Debiazzi': 'Hoje na Netflix Games' } }]) {
   test(`recommendations: 4 quotes with name, role and a link to LinkedIn (${l.suffix})`, async ({ page }) => {
     await page.goto(l.path);
     const section = page.locator('#recommendations');

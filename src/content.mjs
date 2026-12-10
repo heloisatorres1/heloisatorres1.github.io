@@ -67,7 +67,7 @@ export const LOCALES = {
         kenneth: 'Previously at EA',
         rodrigo: 'Previously at PUGA Studios and Gazeus Games',
         guilherme: 'Now at Epic Games',
-        camila: 'Now at Netflix',
+        camila: 'Now at Netflix Games',
       },
     },
     games: {
@@ -247,7 +247,7 @@ export const LOCALES = {
         kenneth: 'Antes na EA',
         rodrigo: 'Antes na PUGA Studios e na Gazeus Games',
         guilherme: 'Hoje na Epic Games',
-        camila: 'Hoje na Netflix',
+        camila: 'Hoje na Netflix Games',
       },
       translations: {
         kenneth: 'A Heloisa foi uma das profissionais de QA mais confiáveis com quem trabalhei na Fortis. Eu sempre podia contar com ela para assumir a responsabilidade e entregar um trabalho de alta qualidade, mesmo quando ela apoiava dois projetos de forma independente. … Ela foi uma das primeiras a adotar IA e automação de testes, experimentando novas abordagens em jogos Unity e jogos web.',
