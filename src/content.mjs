@@ -179,6 +179,7 @@ export const LOCALES = {
       play: 'Play the game',
       videoLabel: 'Video of the Playwright test playing a Medium level of Pixel Swarm, from the start of the level to the Level Complete pop-up.',
     },
+    explain: { open: 'Explain it', close: 'Close', mode: 'View', simple: 'Simple', technical: 'Technical', back: 'Back', next: 'Next', steps: 'Steps', tabs: 'Sections', walkthrough: 'Walkthrough', tools: 'Tools', github: 'View on GitHub', how: 'How it works', watch: 'Watch video', result: 'Real result' },
     news: { heading: 'Latest updates', eyebrow: "What's new in my projects", more: 'See it' },
     contact: {
       heading: "Let's talk about quality.",
@@ -365,6 +366,7 @@ export const LOCALES = {
       play: 'Jogar o jogo',
       videoLabel: 'Vídeo do teste em Playwright jogando uma fase Média do Pixel Swarm, do início da fase até o pop-up de Level Complete.',
     },
+    explain: { open: 'Explicar', close: 'Fechar', mode: 'Visão', simple: 'Simples', technical: 'Técnica', back: 'Voltar', next: 'Próximo', steps: 'Etapas', tabs: 'Seções', walkthrough: 'Passo a passo', tools: 'Ferramentas', github: 'Ver no GitHub', how: 'Como funciona', watch: 'Ver vídeo', result: 'Resultado real' },
     news: { heading: 'Novidades', eyebrow: 'O que há de novo nos meus projetos', more: 'Ver' },
     contact: {
       heading: 'Vamos conversar sobre qualidade.',
@@ -480,3 +482,855 @@ export const GAMES = [
   { id: 'piggy-hunt', name: 'PIGGY: Hunt', channel: 'NightWingz246', videos: ['https://www.youtube.com/watch?v=a4qJW4LxRMQ'] },
   { id: 'mini-golf', name: 'Mini Golf: Battle Royale', channel: 'Rob Strand', videos: ['https://www.youtube.com/watch?v=Y_Ur2J1Ey18'] },
 ];
+
+/**
+ * Visual explainers: an on-page window that walks through how an automation or skill works.
+ * Each step has a Simple text (for anyone) and a Technical text (for engineers), in both languages.
+ * svg: [diagram name, labels per locale] drawn by src/diagrams.mjs; pic: an image in public/media.
+ * Facts must match the public repos: nothing invented.
+ */
+export const EXPLAINERS = {
+  'automation-demo': {
+    tools: ['Playwright', 'TypeScript', 'Page object', 'Test data', 'Video evidence'],
+    code: 'automation-demo.ts.txt',
+    report: 'demos/pixel-swarm-playwright/',
+    github: 'https://github.com/heloisatorres1/pixel-swarm/tree/main/tests/e2e',
+    en: { title: 'How my Playwright test works', code: 'Test code', report: 'Test report' },
+    'pt-BR': { title: 'Como funciona meu teste com Playwright', code: 'Código do teste', report: 'Relatório do teste' },
+    steps: [
+      {
+        svg: ['flow', { en: ['Open the game', 'Play a level', 'Check the win'], 'pt-BR': ['Abre o jogo', 'Joga uma fase', 'Confere a vitória'] }],
+        en: {
+          simple: { title: 'What the test checks', text: 'Instead of a person replaying a level by hand before every release, a program plays it and checks that winning still works.' },
+          tech: { title: 'One end-to-end test', text: 'One Playwright test in TypeScript, built with Claude. It is split into 7 named test.step blocks, so the report reads like a written test case.' },
+        },
+        'pt-BR': {
+          simple: { title: 'O que o teste confere', text: 'Em vez de uma pessoa jogar a fase à mão antes de cada versão, um programa joga e confere se a vitória ainda funciona.' },
+          tech: { title: 'Um teste end-to-end', text: 'Um teste Playwright em TypeScript, criado com o Claude. Ele é dividido em 7 blocos test.step com nome, então o relatório se lê como um caso de teste escrito.' },
+        },
+      },
+      {
+        pic: 'explainers/demo-open',
+        en: {
+          alt: "The Pixel Swarm loading screen, the first thing the test sees.",
+          simple: { title: 'It opens the game as a returning player', text: 'The test loads a saved game where the Easy levels are already done, so it skips the tutorial and goes straight to the levels.' },
+          tech: { title: 'Test data and a page object', text: 'A fixture writes a returning-player save into browser storage before the page loads, skipping the age gate, story, tutorial and pop-ups. A page object (GamePage) keeps every selector in one place.' },
+        },
+        'pt-BR': {
+          alt: "A tela de carregamento do Pixel Swarm, a primeira coisa que o teste vê.",
+          simple: { title: 'Abre o jogo como um jogador que já jogou', text: 'O teste carrega um jogo salvo com as fases Fáceis já concluídas, então pula o tutorial e vai direto para as fases.' },
+          tech: { title: 'Dados de teste e page object', text: 'Uma fixture grava um save de jogador recorrente no armazenamento do navegador antes de a página abrir, pulando a verificação de idade, a história, o tutorial e os pop-ups. Um page object (GamePage) guarda todos os seletores em um só lugar.' },
+        },
+      },
+      {
+        pic: 'explainers/demo-play',
+        en: {
+          alt: "The test in the middle of a Medium level: bees fill the picture as it clicks the blocks.",
+          simple: { title: 'It plays a Medium level by itself', text: 'It clicks the blocks the way a player would, at 5x speed, until the picture is complete.' },
+          tech: { title: 'Real clicks, checked starting state', text: 'Before playing, it asserts the starting state: Medium level 2 locked and 0/18 Medium stars. Then solveLevel() clicks each block through the real interface.' },
+        },
+        'pt-BR': {
+          alt: "O teste no meio de uma fase Média: as abelhas preenchem a imagem enquanto ele clica nos blocos.",
+          simple: { title: 'Joga uma fase Média sozinho', text: 'Clica nos blocos como um jogador faria, em velocidade 5x, até a imagem ficar completa.' },
+          tech: { title: 'Cliques reais e estado inicial conferido', text: 'Antes de jogar, confere o estado inicial: a fase Média 2 bloqueada e 0/18 estrelas Médias. Depois, solveLevel() clica em cada bloco pela interface real.' },
+        },
+      },
+      {
+        pic: 'explainers/demo-win',
+        en: {
+          alt: "The \"Level Complete\" pop-up with three stars and +45 coins.",
+          simple: { title: 'It checks the win', text: 'It confirms the "Level Complete" pop-up, the 45-coin reward, and that the stars and the next level are saved.' },
+          tech: { title: 'Assertions on the result', text: 'expect() checks the pop-up, the theme name, "+45" coins, at least 1 star, the new coin total, and that Medium level 2 is now unlocked on the Levels screen.' },
+        },
+        'pt-BR': {
+          alt: "O pop-up \"Level Complete\" com três estrelas e +45 moedas.",
+          simple: { title: 'Confere a vitória', text: 'Confirma o pop-up "Level Complete", a recompensa de 45 moedas e que as estrelas e a próxima fase ficam salvas.' },
+          tech: { title: 'Verificações do resultado', text: 'expect() confere o pop-up, o nome do tema, "+45" moedas, pelo menos 1 estrela, o novo total de moedas e que a fase Média 2 agora aparece desbloqueada.' },
+        },
+      },
+      {
+        pic: 'explainers/demo-report',
+        en: {
+          alt: "The Playwright report: the test passed, with each of its steps and how long it took.",
+          simple: { title: 'The report shows the proof', text: 'Every step, a video and a screenshot are saved in a report anyone on the team can open.' },
+          tech: { title: 'HTML report with evidence', text: "Playwright's HTML report lists each test.step with its duration, plus the recorded video and the final screenshot." },
+        },
+        'pt-BR': {
+          alt: "O relatório do Playwright: o teste passou, com cada etapa e quanto tempo levou.",
+          simple: { title: 'O relatório mostra a prova', text: 'Cada etapa, um vídeo e uma captura de tela ficam salvos em um relatório que qualquer pessoa do time pode abrir.' },
+          tech: { title: 'Relatório HTML com evidências', text: 'O relatório HTML do Playwright lista cada test.step com sua duração, mais o vídeo gravado e a captura de tela final.' },
+        },
+      },
+    ],
+  },
+  "test-design": {
+    "tools": [
+      "Claude Code skill",
+      "Test design techniques",
+      "Playwright",
+      "TypeScript",
+      "CSV export",
+      "GitHub Actions"
+    ],
+    "code": "test-design-cases.csv.txt",
+    "github": "https://github.com/heloisatorres1/qa-skills/tree/main/examples/saucedemo-test-design",
+    "en": {
+      "title": "How the test-design skill works",
+      "code": "Test cases (CSV)"
+    },
+    "pt-BR": {
+      "title": "Como funciona a skill test-design",
+      "code": "Casos de teste (CSV)"
+    },
+    "steps": [
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "Product in",
+              "Suggest tests",
+              "You approve",
+              "Build & prove"
+            ],
+            "pt-BR": [
+              "Produto entra",
+              "Sugere testes",
+              "Você aprova",
+              "Cria e comprova"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "What it does",
+            "text": "Give it a website, app or document. It suggests what to test, and builds nothing until a person approves."
+          },
+          "tech": {
+            "title": "Two phases",
+            "text": "Phase A suggests test cases, an automation plan and tools, with no approval needed. Phase B writes tests only after the user picks the cases and the tools."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "O que ela faz",
+            "text": "Você entrega um site, app ou documento. Ela sugere o que testar e não cria nada até uma pessoa aprovar."
+          },
+          "tech": {
+            "title": "Duas fases",
+            "text": "A fase A sugere casos de teste, um plano de automação e ferramentas, sem precisar de aprovação. A fase B só escreve testes depois que a pessoa escolhe os casos e as ferramentas."
+          }
+        }
+      },
+      {
+        "pic": "explainers/td-product",
+        "en": {
+          "alt": "The SauceDemo login page that the skill read.",
+          "simple": {
+            "title": "It reads the product",
+            "text": "Example: SauceDemo, a public practice shop. It read the live site only, with no source code: every page, form and field."
+          },
+          "tech": {
+            "title": "Page scans",
+            "text": "It records forms, fields, limits, test IDs and console errors with full-page screenshots, and keeps the observed behaviour behind every expected result."
+          }
+        },
+        "pt-BR": {
+          "alt": "A página de login do SauceDemo que a skill leu.",
+          "simple": {
+            "title": "Ela lê o produto",
+            "text": "Exemplo: SauceDemo, uma loja pública de treino. Ela leu só o site no ar, sem código-fonte: cada página, formulário e campo."
+          },
+          "tech": {
+            "title": "Varredura das páginas",
+            "text": "Registra formulários, campos, limites, test IDs e erros do console com capturas de página inteira, e guarda o comportamento observado por trás de cada resultado esperado."
+          }
+        }
+      },
+      {
+        "pic": "explainers/td-cases",
+        "en": {
+          "alt": "The first 7 of the 54 suggested test cases, with type, technique and priority.",
+          "simple": {
+            "title": "It suggests 54 test cases",
+            "text": "Normal use, common mistakes and unusual cases, each ranked by risk. It also raised 12 questions for the team."
+          },
+          "tech": {
+            "title": "Named techniques, ranked by risk",
+            "text": "Equivalence partitioning, boundary values, decision tables and state transitions. 20 happy, 13 negative, 21 edge; 11 P1, 25 P2, 18 P3. The CSV imports into TestRail, Xray or Qase."
+          }
+        },
+        "pt-BR": {
+          "alt": "Os 7 primeiros dos 54 casos de teste sugeridos, com tipo, técnica e prioridade.",
+          "simple": {
+            "title": "Sugere 54 casos de teste",
+            "text": "Uso normal, erros comuns e casos incomuns, cada um priorizado por risco. Também levantou 12 perguntas para o time."
+          },
+          "tech": {
+            "title": "Técnicas nomeadas, priorizadas por risco",
+            "text": "Particionamento de equivalência, valores limite, tabelas de decisão e transição de estados. 20 happy, 13 negativos, 21 edge; 11 P1, 25 P2, 18 P3. O CSV importa no TestRail, Xray ou Qase."
+          }
+        }
+      },
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "54 suggested",
+              "13 approved",
+              "Tools chosen"
+            ],
+            "pt-BR": [
+              "54 sugeridos",
+              "13 aprovados",
+              "Ferramentas escolhidas"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "A person decides",
+            "text": "I approved 13 cases and picked the tools. Nothing was built before that."
+          },
+          "tech": {
+            "title": "Recorded approval",
+            "text": "Approved: the 11 P1 cases plus 2 user-type cases. Chosen: Playwright with TypeScript, the HTML report plus JUnit XML, and a GitHub Actions file (written, not enabled). The approval is saved in test-cases.json."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "Uma pessoa decide",
+            "text": "Aprovei 13 casos e escolhi as ferramentas. Nada foi criado antes disso."
+          },
+          "tech": {
+            "title": "Aprovação registrada",
+            "text": "Aprovados: os 11 casos P1 mais 2 casos de tipos de usuário. Escolhidos: Playwright com TypeScript, o relatório HTML mais JUnit XML e um arquivo do GitHub Actions (escrito, não ativado). A aprovação fica salva no test-cases.json."
+          }
+        }
+      },
+      {
+        "pic": "explainers/td-failure",
+        "en": {
+          "alt": "SauceDemo checkout showing \"Error: Last Name is required\" after a last name was typed.",
+          "simple": {
+            "title": "It builds the tests and proves them",
+            "text": "The 11 main tests passed 3 out of 3 times. 2 tests caught the problems the shop plants on purpose, like a last name that never reaches its field."
+          },
+          "tech": {
+            "title": "Proof, not promises",
+            "text": "Run 1 exposed 2 test mistakes, fixed with the site test ID. A fail-on-purpose check (expected $43.19, got $43.18) shows the tests can fail. CI tags pick 4 tests on push and 11 on pull requests."
+          }
+        },
+        "pt-BR": {
+          "alt": "Checkout do SauceDemo mostrando \"Error: Last Name is required\" depois de digitar um sobrenome.",
+          "simple": {
+            "title": "Cria os testes e comprova",
+            "text": "Os 11 testes principais passaram 3 de 3 vezes. 2 testes pegaram os problemas que a loja coloca de propósito, como um sobrenome que nunca chega ao campo."
+          },
+          "tech": {
+            "title": "Prova, não promessa",
+            "text": "A execução 1 revelou 2 erros dos testes, corrigidos com o test ID do site. Uma falha de propósito (esperado $43.19, recebido $43.18) mostra que os testes conseguem falhar. Tags de CI escolhem 4 testes no push e 11 no pull request."
+          }
+        }
+      }
+    ]
+  },
+  "root-cause-analysis": {
+    "tools": [
+      "Claude Code skill",
+      "Reproduction",
+      "Fix proven on/off",
+      "Regression test",
+      "Confidence levels"
+    ],
+    "code": "root-cause-fix.txt",
+    "github": "https://github.com/heloisatorres1/qa-skills/tree/main/examples/root-cause-analysis",
+    "en": {
+      "title": "How the root-cause-analysis skill works",
+      "code": "Fix and test output"
+    },
+    "pt-BR": {
+      "title": "Como funciona a skill root-cause-analysis",
+      "code": "Correção e saída do teste"
+    },
+    "steps": [
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "One bug report",
+              "See the bug",
+              "Find the line",
+              "Prove it",
+              "Regression test"
+            ],
+            "pt-BR": [
+              "Um reporte de bug",
+              "Ver o bug",
+              "Achar a linha",
+              "Comprovar",
+              "Teste de regressão"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "What it does",
+            "text": "Give it one bug report. It finds the exact line of code behind it, proves it, and adds a test so the bug cannot quietly come back."
+          },
+          "tech": {
+            "title": "Input and safety",
+            "text": "The only input is the bug report, written the way a tester files it. It works on a copy of the project, so the real code is never changed."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "O que ela faz",
+            "text": "Você entrega um reporte de bug. Ela acha a linha exata de código que causa o problema, comprova e adiciona um teste para o bug não voltar sem ninguém ver."
+          },
+          "tech": {
+            "title": "Entrada e segurança",
+            "text": "A única entrada é o reporte, escrito do jeito que um testador registra. Ela trabalha numa cópia do projeto, então o código real nunca é alterado."
+          }
+        }
+      },
+      {
+        "pic": "explainers/rca-refresh",
+        "en": {
+          "alt": "Pixel Swarm achievements: 12 levels won before a refresh, 0 after it.",
+          "simple": {
+            "title": "It sees the bug first",
+            "text": "Example: achievements show 12 levels won, then 0 after a page refresh. It runs the game and watches it happen."
+          },
+          "tech": {
+            "title": "Reproduce before reading code",
+            "text": "It confirms the symptom in the running product first. Case 1 of the benchmark, a bug planted in Pixel Swarm."
+          }
+        },
+        "pt-BR": {
+          "alt": "Conquistas do Pixel Swarm: 12 fases vencidas antes de recarregar, 0 depois.",
+          "simple": {
+            "title": "Primeiro ela vê o bug",
+            "text": "Exemplo: as conquistas mostram 12 fases vencidas e depois 0 ao recarregar a página. Ela roda o jogo e vê acontecer."
+          },
+          "tech": {
+            "title": "Reproduzir antes de ler o código",
+            "text": "Confirma o sintoma no produto rodando antes de tudo. Caso 1 do benchmark, um bug plantado no Pixel Swarm."
+          }
+        }
+      },
+      {
+        "snippet": [
+          "// js/app.js:97, wrong",
+          "s.stats = Object.assign({}, s.stats, DEFAULT_STATE.stats);",
+          "",
+          "// fix",
+          "s.stats = Object.assign({}, DEFAULT_STATE.stats, s.stats);"
+        ],
+        "en": {
+          "simple": {
+            "title": "It finds the exact line",
+            "text": "The cause is one line: when the game loads, the starting zeros are applied after the saved stats, so the zeros win."
+          },
+          "tech": {
+            "title": "Root cause and blast radius",
+            "text": "Merge order reversed in Object.assign, js/app.js:97. It also found that the zeros are saved back at start-up, so players lose their stats for good, and boosters lock again."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "Acha a linha exata",
+            "text": "A causa é uma linha: quando o jogo carrega, os zeros iniciais são aplicados depois das estatísticas salvas, então os zeros ganham."
+          },
+          "tech": {
+            "title": "Causa raiz e impacto",
+            "text": "Ordem invertida no Object.assign, js/app.js:97. Também descobriu que os zeros são salvos de volta ao abrir, então os jogadores perdem as estatísticas de vez, e os boosters voltam a ficar bloqueados."
+          }
+        }
+      },
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "Fix on: bug gone",
+              "Fix off: bug back",
+              "Test fails with bug, passes with fix"
+            ],
+            "pt-BR": [
+              "Correção ligada: bug some",
+              "Correção desligada: bug volta",
+              "Teste falha com o bug, passa com a correção"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "It proves the cause",
+            "text": "It switches the fix on and off. The bug disappears and comes back with it, so the cause is proven, not guessed."
+          },
+          "tech": {
+            "title": "On/off proof and a regression test",
+            "text": "The regression test fails with the bug (\"Levels won: 0\", expected 12) and passes with the fix. Each conclusion has a confidence level: Confirmed or Likely."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "Comprova a causa",
+            "text": "Ela liga e desliga a correção. O bug some e volta junto com ela, então a causa é comprovada, não um palpite."
+          },
+          "tech": {
+            "title": "Prova liga/desliga e teste de regressão",
+            "text": "O teste de regressão falha com o bug (\"Levels won: 0\", esperado 12) e passa com a correção. Cada conclusão tem um nível de confiança: Confirmado ou Provável."
+          }
+        }
+      },
+      {
+        "bars": {
+          "max": 60,
+          "rows": [
+            {
+              "en": "Without the skill",
+              "pt-BR": "Sem a skill",
+              "value": 46
+            },
+            {
+              "en": "With the skill",
+              "pt-BR": "Com a skill",
+              "value": 60
+            }
+          ]
+        },
+        "en": {
+          "simple": {
+            "title": "Tested on 5 bugs",
+            "text": "Same AI model, same 5 bug reports: 46/60 without the skill, 60/60 with it. It also found a new real bug in Pixel Swarm."
+          },
+          "tech": {
+            "title": "Scored against an answer key",
+            "text": "6 criteria, written before the runs. With the skill: proof 5/5 and regression tests 5/5, against 0/5 without. Finding the line was never the hard part; trusting it was."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "Testada em 5 bugs",
+            "text": "Mesmo modelo de IA, os mesmos 5 reportes: 46/60 sem a skill, 60/60 com ela. Também encontrou um bug novo e real no Pixel Swarm."
+          },
+          "tech": {
+            "title": "Pontuada com gabarito",
+            "text": "6 critérios, escritos antes das execuções. Com a skill: prova 5/5 e testes de regressão 5/5, contra 0/5 sem ela. Achar a linha nunca foi o difícil; confiar nela era."
+          }
+        }
+      }
+    ]
+  },
+  "qa-evidence": {
+    "tools": [
+      "Claude Code skill",
+      "Screenshots and video",
+      "Result statuses",
+      "Severity",
+      "findings.json",
+      "HTML report"
+    ],
+    "code": "qa-evidence-finding.json.txt",
+    "report": "demos/qa-skills-report/pixel-swarm-full/report.html",
+    "github": "https://github.com/heloisatorres1/qa-skills/tree/main/skills/qa-evidence",
+    "en": {
+      "title": "How the qa-evidence standard works",
+      "code": "One finding (JSON)",
+      "report": "Full QA report"
+    },
+    "pt-BR": {
+      "title": "Como funciona o padrão qa-evidence",
+      "code": "Um achado (JSON)",
+      "report": "Relatório de QA completo"
+    },
+    "steps": [
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "Observe",
+              "Reproduce",
+              "Capture proof",
+              "Report"
+            ],
+            "pt-BR": [
+              "Observar",
+              "Reproduzir",
+              "Capturar a prova",
+              "Relatório"
+            ]
+          },
+          {
+            "loop": 1,
+            "loopLabel": "×2"
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "The rule every skill follows",
+            "text": "A bug without proof is not a bug. Every skill in the pack follows this same standard."
+          },
+          "tech": {
+            "title": "A shared standard",
+            "text": "Loaded by every skill: how to reach the software, how to capture evidence, result statuses, severity, the bug format and the findings.json that becomes the report."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "A regra que toda skill segue",
+            "text": "Bug sem prova não é bug. Toda skill do pacote segue este mesmo padrão."
+          },
+          "tech": {
+            "title": "Um padrão compartilhado",
+            "text": "Carregado por todas as skills: como acessar o software, como capturar evidências, status de resultado, severidade, o formato do bug e o findings.json que vira o relatório."
+          }
+        }
+      },
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "Clean start: bug",
+              "Clean start: bug again",
+              "Confirmed"
+            ],
+            "pt-BR": [
+              "Início limpo: bug",
+              "Início limpo: bug de novo",
+              "Confirmado"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "Reproduce before reporting",
+            "text": "A bug only counts as confirmed after it happens twice from a clean start. Seen once, it is reported as unconfirmed."
+          },
+          "tech": {
+            "title": "Golden rules",
+            "text": "Observe, don't assume. Reproduce 2× from a clean state. Keep fact (\"actual\") apart from guess (\"suspected cause\"). Never fabricate evidence. Review every automated FAIL before filing it."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "Reproduzir antes de reportar",
+            "text": "Um bug só conta como confirmado depois de acontecer duas vezes a partir de um início limpo. Visto uma vez, é reportado como não confirmado."
+          },
+          "tech": {
+            "title": "Regras de ouro",
+            "text": "Observe, não suponha. Reproduza 2× a partir de um estado limpo. Separe fato (\"actual\") de palpite (\"suspected cause\"). Nunca invente evidência. Revise toda falha automática antes de registrar."
+          }
+        }
+      },
+      {
+        "pic": "explainers/evidence-gear",
+        "en": {
+          "alt": "Pixel Swarm top bar: with 100 coins the gear is half cut; with 9,100 coins it is gone.",
+          "simple": {
+            "title": "Show it",
+            "text": "Every bug comes with a picture or a video. Here, on a 360 px phone, the Settings gear is pushed off screen as the coins grow."
+          },
+          "tech": {
+            "title": "Evidence on every runtime bug",
+            "text": "BUG-002 (major), reproduced 3/3: before and after screenshots, a video and a state file with the visible pixels of the gear (29 to 0)."
+          }
+        },
+        "pt-BR": {
+          "alt": "Barra superior do Pixel Swarm: com 100 moedas a engrenagem está cortada; com 9.100 moedas ela some.",
+          "simple": {
+            "title": "Mostre",
+            "text": "Todo bug vem com imagem ou vídeo. Aqui, num celular de 360 px, a engrenagem de Configurações sai da tela conforme as moedas aumentam."
+          },
+          "tech": {
+            "title": "Evidência em todo bug de execução",
+            "text": "BUG-002 (major), reproduzido 3/3: capturas de antes e depois, um vídeo e um arquivo de estado com os pixels visíveis da engrenagem (de 29 para 0)."
+          }
+        }
+      },
+      {
+        "pic": "explainers/evidence-report",
+        "en": {
+          "alt": "The Pixel Swarm QA report: counts by severity and the coverage table with PASS, FAIL and PARTIAL.",
+          "simple": {
+            "title": "One clear report",
+            "text": "Everything ends in one report: what passed, what failed, what was not tested, and why."
+          },
+          "tech": {
+            "title": "Statuses with reasons",
+            "text": "findings.json becomes an HTML or Markdown report. Every area ends as PASS, FAIL, PARTIAL, BLOCKED or NOT_TESTED, and BLOCKED or NOT_TESTED always carries a reason."
+          }
+        },
+        "pt-BR": {
+          "alt": "O relatório de QA do Pixel Swarm: totais por severidade e a tabela de cobertura com PASS, FAIL e PARTIAL.",
+          "simple": {
+            "title": "Um relatório claro",
+            "text": "Tudo termina em um relatório: o que passou, o que falhou, o que não foi testado e por quê."
+          },
+          "tech": {
+            "title": "Status com motivo",
+            "text": "O findings.json vira um relatório HTML ou Markdown. Cada área termina como PASS, FAIL, PARTIAL, BLOCKED ou NOT_TESTED, e BLOCKED ou NOT_TESTED sempre tem um motivo."
+          }
+        }
+      }
+    ]
+  },
+};
+
+/**
+ * "How it works" in each skill card: 3 to 5 steps [title, how it is done], taken from the skill's own SKILL.md,
+ * and a real result from the example runs in the QA Skills repo. Facts must match those runs.
+ * loop: index of a step that is repeated; loopLabel is shown on it.
+ */
+export const SKILL_FLOWS = {
+  'test-design': {
+    en: {
+      steps: [
+        ['Product in', 'Point it at a website, app, API, code or a written spec.'],
+        ['Suggest tests', 'Writes test cases for normal use, mistakes and edge cases, with named techniques, ranked by risk.'],
+        ['You approve', 'It stops and waits: a person picks which cases to build and which tools to use.'],
+        ['Build and prove tests', 'Writes the approved tests, runs them several times and makes one fail on purpose to prove they work.'],
+      ],
+      result: { where: 'SauceDemo, a public practice shop', text: '54 test cases and 12 questions for the team. 13 tests approved and built; the 11 main tests passed 3 out of 3 runs, and 2 caught the bugs the shop plants on purpose.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Produto entra', 'Você aponta para um site, app, API, código ou uma especificação escrita.'],
+        ['Sugere testes', 'Escreve casos de teste para uso normal, erros e casos de borda, com técnicas nomeadas e priorizados por risco.'],
+        ['Você aprova', 'Ela para e espera: uma pessoa escolhe quais casos criar e quais ferramentas usar.'],
+        ['Cria e comprova os testes', 'Escreve os testes aprovados, roda várias vezes e faz um falhar de propósito para provar que funcionam.'],
+      ],
+      result: { where: 'SauceDemo, uma loja pública de treino', text: '54 casos de teste e 12 perguntas para o time. 13 testes aprovados e criados; os 11 testes principais passaram 3 de 3 vezes, e 2 pegaram os bugs que a loja coloca de propósito.' },
+    },
+  },
+  'root-cause-analysis': {
+    en: {
+      steps: [
+        ['One bug report', 'Starts from a bug report written the way a tester files it.'],
+        ['See the bug', 'Runs the product and makes the bug happen before reading any code.'],
+        ['Find the line', 'Traces the problem to the exact file and line, and lists what else the same cause breaks.'],
+        ['Prove it on/off', 'Switches the fix on and off: the bug must disappear and come back with it.'],
+        ['Regression test', 'Adds a test that fails with the bug and passes with the fix, so it cannot return unnoticed.'],
+      ],
+      result: { where: '5 bugs in Pixel Swarm and QA Workspace', text: '60/60 with the skill, 46/60 without it (same AI model). A proven fix and a regression test for all 5 bugs, against 0 of 5 without. It also turned a vague player report into a new real bug: Free Coins paid 6 times in a day instead of 5.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Um reporte de bug', 'Começa de um reporte de bug escrito do jeito que um testador registra.'],
+        ['Ver o bug', 'Roda o produto e faz o bug acontecer antes de ler qualquer código.'],
+        ['Achar a linha', 'Rastreia o problema até o arquivo e a linha exatos, e lista o que mais a mesma causa quebra.'],
+        ['Comprovar liga/desliga', 'Liga e desliga a correção: o bug precisa sumir e voltar junto com ela.'],
+        ['Teste de regressão', 'Adiciona um teste que falha com o bug e passa com a correção, para ele não voltar sem ninguém ver.'],
+      ],
+      result: { where: '5 bugs no Pixel Swarm e no QA Workspace', text: '60/60 com a skill, 46/60 sem ela (mesmo modelo de IA). Correção comprovada e teste de regressão para os 5 bugs, contra 0 de 5 sem ela. Também transformou um reporte vago de jogador em um bug novo e real: as Moedas Grátis pagavam 6 vezes por dia em vez de 5.' },
+    },
+  },
+  'qa-evidence': {
+    loop: 1,
+    loopLabel: '×2',
+    en: {
+      steps: [
+        ['Observe', 'Marks something as passed only after seeing it work: a screenshot, a log or the saved state.'],
+        ['Reproduce', 'A bug counts as confirmed only after it happens twice from a clean start.'],
+        ['Capture proof', 'Every bug gets a screenshot or video, the steps, expected vs actual, and the file and line when known.'],
+        ['Report', 'Builds one HTML report where every area is PASS, FAIL, PARTIAL, BLOCKED or NOT TESTED, with the reason.'],
+      ],
+      result: { where: 'Pixel Swarm, full QA pass', text: '18 findings, each with proof. For example, BUG-002 was reproduced 3 out of 3 times, with before and after screenshots, a video and pixel measurements.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Observar', 'Só marca algo como aprovado depois de ver funcionando: uma captura de tela, um log ou o estado salvo.'],
+        ['Reproduzir', 'Um bug só conta como confirmado depois de acontecer duas vezes a partir de um início limpo.'],
+        ['Capturar a prova', 'Todo bug ganha captura de tela ou vídeo, os passos, esperado e obtido, e o arquivo e a linha quando se sabe.'],
+        ['Relatório', 'Monta um relatório HTML em que cada área é PASS, FAIL, PARTIAL, BLOCKED ou NOT TESTED, com o motivo.'],
+      ],
+      result: { where: 'Pixel Swarm, teste de QA completo', text: '18 achados, cada um com prova. Por exemplo, o BUG-002 foi reproduzido 3 de 3 vezes, com capturas de antes e depois, um vídeo e medidas em pixels.' },
+    },
+  },
+  'test-game-full': {
+    en: {
+      steps: [
+        ['Detect the features', 'Looks at the game and its code to find which features exist: store, levels, settings, saves.'],
+        ['Quick smoke check', 'Checks that the game starts and the main menu works. If not, it stops there.'],
+        ['Run the matching skills', 'Runs only the skills that fit, from quick text checks to long save and performance tests.'],
+        ['One report and a verdict', 'Merges repeated findings into one report and says whether the build is ready to release.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '9 test areas, 18 findings: 0 critical, 3 major. Verdict: "Not ready for a store release. Fine as a public web demo."' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Detecta as funções', 'Olha o jogo e o código para descobrir o que existe: loja, fases, configurações, saves.'],
+        ['Smoke test rápido', 'Confere se o jogo abre e se o menu principal funciona. Se não, para por aí.'],
+        ['Roda as skills certas', 'Roda só as skills que fazem sentido, de checagens rápidas de texto a testes longos de save e performance.'],
+        ['Um relatório e um veredito', 'Junta achados repetidos em um relatório e diz se a versão está pronta para lançar.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '9 áreas de teste, 18 achados: 0 críticos, 3 major. Veredito: "Não está pronto para a loja de apps. Está bom como demo pública na web."' },
+    },
+  },
+  'full-playthrough': {
+    en: {
+      steps: [
+        ['List all content', 'Reads the game data to count every level, world, mode and unlock, including locked ones.'],
+        ['Play like a player', 'Plays everything in the order the game unlocks it, using the game\'s own buttons.'],
+        ['Log progress', 'Records stars, rewards and time for each level, and checks that progress survives a reload.'],
+        ['Report', 'Shows what was completed, what was assisted and any bug found, with proof for every level.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '102 of 102 levels completed in 1 h 34 min, with 3,875 real clicks. Coins earned matched the game\'s rules exactly, and 17 of 17 reload checks kept the progress. 1 major bug found: player XP never grows.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Lista todo o conteúdo', 'Lê os dados do jogo para contar cada fase, mundo, modo e desbloqueio, inclusive os bloqueados.'],
+        ['Joga como um jogador', 'Joga tudo na ordem em que o jogo libera, usando os botões do próprio jogo.'],
+        ['Registra o progresso', 'Anota estrelas, recompensas e tempo de cada fase, e confere se o progresso continua depois de recarregar.'],
+        ['Relatório', 'Mostra o que foi concluído, o que teve ajuda e qualquer bug encontrado, com prova de cada fase.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '102 de 102 fases concluídas em 1 h 34 min, com 3.875 cliques reais. As moedas ganhas bateram exatamente com as regras do jogo, e 17 de 17 recarregamentos mantiveram o progresso. 1 bug major encontrado: o XP do jogador nunca aumenta.' },
+    },
+  },
+  'text-review': {
+    en: {
+      steps: [
+        ['Extract every text', 'Pulls every piece of text players can see out of the code and data files.'],
+        ['Review', 'Checks typos, grammar, punctuation, consistent terms, placeholders, plurals and leftover developer text.'],
+        ['Check it in the game', 'Opens the game to confirm each problem on screen and catch text that overlaps or gets cut.'],
+        ['Report with file and line', 'Each finding points to the exact file and line, with a suggested fix and a screenshot.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '861 texts reviewed: 0 spelling or grammar errors, 6 text issues (for example "bees" and "bugs" used for the same thing) and 3 questions for the team.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Extrai todo texto', 'Tira do código e dos arquivos de dados todo texto que o jogador pode ver.'],
+        ['Revisa', 'Confere erros de digitação, gramática, pontuação, termos consistentes, placeholders, plurais e textos esquecidos de desenvolvimento.'],
+        ['Confere no jogo', 'Abre o jogo para confirmar cada problema na tela e pegar textos sobrepostos ou cortados.'],
+        ['Relatório com arquivo e linha', 'Cada achado aponta o arquivo e a linha exatos, com sugestão de correção e captura de tela.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '861 textos revisados: 0 erros de ortografia ou gramática, 6 problemas de texto (por exemplo, "bees" e "bugs" usados para a mesma coisa) e 3 perguntas para o time.' },
+    },
+  },
+  'test-ui': {
+    en: {
+      steps: [
+        ['Map every screen', 'Opens every screen and pop-up once and records how to open and close each one.'],
+        ['Phone to ultrawide', 'Takes a screenshot of every screen at each size, from small phones to wide monitors.'],
+        ['Screenshot each issue', 'Checks navigation, buttons and layout; each problem gets a screenshot at the exact size, next to one that looks right.'],
+        ['Report', 'Lists every size and screen as passed or failed, with the evidence.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '10 screens checked at 6 sizes. Found BUG-002 (major): on 360 px phones, the Settings gear is pushed off the screen once a player has 9,999 coins.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Mapeia cada tela', 'Abre cada tela e pop-up uma vez e anota como abrir e fechar cada um.'],
+        ['Do celular ao ultrawide', 'Tira uma captura de cada tela em cada tamanho, de celulares pequenos a monitores largos.'],
+        ['Captura de cada problema', 'Confere navegação, botões e layout; cada problema ganha uma captura no tamanho exato, ao lado de uma que está certa.'],
+        ['Relatório', 'Lista cada tamanho e tela como aprovado ou reprovado, com a evidência.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '10 telas conferidas em 6 tamanhos. Achou o BUG-002 (major): em celulares de 360 px, a engrenagem de Configurações sai da tela quando o jogador tem 9.999 moedas.' },
+    },
+  },
+  'test-settings': {
+    en: {
+      steps: [
+        ['List every option', 'Lists each setting with its default value, where it is saved and what it should change.'],
+        ['Change it', 'Changes each option and checks the effect through the game\'s own state, not just how the switch looks.'],
+        ['Restart and check', 'Reloads the game to confirm the choice was kept, and checks that reset works.'],
+        ['Report', 'Says what was proven by values and what still needs a human ear or eye.'],
+      ],
+      result: { where: 'Pixel Swarm', text: 'Every switch works and is kept after a reload. "Sounds off" was proven silent through the audio engine: 0 sound effects played, against 4 with sound on.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Lista cada opção', 'Lista cada configuração com o valor padrão, onde fica salva e o que deveria mudar.'],
+        ['Altera', 'Muda cada opção e confere o efeito pelo estado do próprio jogo, não só pela aparência do botão.'],
+        ['Reinicia e confere', 'Recarrega o jogo para confirmar que a escolha ficou salva, e confere se o reset funciona.'],
+        ['Relatório', 'Diz o que foi provado por valores e o que ainda precisa de ouvido ou olho humano.'],
+      ],
+      result: { where: 'Pixel Swarm', text: 'Todos os botões funcionam e ficam salvos depois de recarregar. O "som desligado" foi provado em silêncio pelo motor de áudio: 0 efeitos sonoros tocados, contra 4 com o som ligado.' },
+    },
+  },
+  'test-puzzles': {
+    en: {
+      steps: [
+        ['Model the rules', 'Writes down the win, lose and move rules, each linked to the line of code that applies it.'],
+        ['Check all level data', 'A script checks every level: no gaps, no duplicates, every level solvable.'],
+        ['Play in the game', 'Plays sample levels (the first, the last, the hardest, one per special piece) and tries undo, hints and boosters.'],
+        ['Report', 'Each bug comes with the exact list of moves that reproduces it, plus the state before and after.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '102 of 102 levels solvable, and all 10 special pieces won in the real game. Found BUG-004: repeated fails grow the board to 10 slots when the limit is 7.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Modela as regras', 'Escreve as regras de vitória, derrota e jogadas, cada uma ligada à linha de código que a aplica.'],
+        ['Confere os dados das fases', 'Um script confere cada fase: sem buracos, sem repetidas, todas com solução.'],
+        ['Joga no jogo', 'Joga fases de amostra (a primeira, a última, a mais difícil, uma por peça especial) e testa desfazer, dicas e boosters.'],
+        ['Relatório', 'Cada bug vem com a lista exata de jogadas que o reproduz, mais o estado antes e depois.'],
+      ],
+      result: { where: 'Pixel Swarm', text: '102 de 102 fases com solução, e as 10 peças especiais vencidas no jogo real. Achou o BUG-004: falhas repetidas aumentam o tabuleiro para 10 espaços quando o limite é 7.' },
+    },
+  },
+  'test-store': {
+    en: {
+      steps: [
+        ['Map the store', 'Finds everything that sells or gives something, and the true prices in the game data.'],
+        ['Buy, refuse, restore', 'Buys each item, tries without enough money, taps twice and restores purchases. It never spends real money.'],
+        ['Check every balance', 'Compares every balance before and after a purchase with what the price table says.'],
+        ['Report', 'Every purchase has its before and after numbers; a bug shows expected against actual.'],
+      ],
+      result: { where: 'Pixel Swarm', text: 'Prices and balances were exact in every purchase. Found BUG-003 (major): the $4.99 offer that includes No Ads is still sold to players who already own No Ads.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Mapeia a loja', 'Encontra tudo que vende ou dá algo, e os preços verdadeiros nos dados do jogo.'],
+        ['Compra, recusa, restaura', 'Compra cada item, tenta sem dinheiro suficiente, toca duas vezes e restaura compras. Nunca gasta dinheiro real.'],
+        ['Confere cada saldo', 'Compara cada saldo antes e depois da compra com o que a tabela de preços diz.'],
+        ['Relatório', 'Toda compra tem os números de antes e depois; um bug mostra o esperado contra o obtido.'],
+      ],
+      result: { where: 'Pixel Swarm', text: 'Preços e saldos exatos em todas as compras. Achou o BUG-003 (major): a oferta de $4,99 que inclui Sem Anúncios continua à venda para quem já tem Sem Anúncios.' },
+    },
+  },
+  'test-progression': {
+    en: {
+      steps: [
+        ['Map the save systems', 'Finds where progress is saved and lists every rule: unlocks, XP, daily rewards, quests and events.'],
+        ['Reload, change the clock', 'Reloads, breaks the save on purpose and moves the date to test a new day and missed days.'],
+        ['Check progress is kept', 'Compares the save before and after each step, and tests every unlock at its exact limit.'],
+        ['Report', 'Restores the original save and reports each system with the save files as proof.'],
+      ],
+      result: { where: 'Pixel Swarm', text: 'Daily rewards, unlocks and broken-save recovery all correct. Found BUG-001 (major), reproduced 12 out of 12 times: tapping outside "Level Complete" closes it, and the coins are never paid.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Mapeia o que é salvo', 'Encontra onde o progresso é salvo e lista cada regra: desbloqueios, XP, recompensas diárias, missões e eventos.'],
+        ['Recarrega, muda o relógio', 'Recarrega, quebra o save de propósito e muda a data para testar um novo dia e dias perdidos.'],
+        ['Confere se o progresso fica', 'Compara o save antes e depois de cada passo, e testa cada desbloqueio no limite exato.'],
+        ['Relatório', 'Restaura o save original e relata cada sistema com os arquivos de save como prova.'],
+      ],
+      result: { where: 'Pixel Swarm', text: 'Recompensas diárias, desbloqueios e recuperação de save quebrado, tudo certo. Achou o BUG-001 (major), reproduzido 12 de 12 vezes: tocar fora do "Level Complete" fecha a janela, e as moedas nunca são pagas.' },
+    },
+  },
+  'test-performance': {
+    en: {
+      steps: [
+        ['Agree on budgets', 'Sets the targets first, for example at least 45 fps even for the slowest 1% of frames.'],
+        ['Measure', 'Measures load time, frame rate, stutters and memory, 3 runs each, also with the computer slowed down.'],
+        ['Compare to budgets', 'Checks each number against its target and keeps the raw data as proof.'],
+        ['Report with charts', 'Charts and numbers, with a clear note that they come from a test machine, not real phones.'],
+      ],
+      result: { where: 'Pixel Swarm', text: 'Loads in 3.1 s. The slowest 1% of frames still ran at 58 fps with the CPU slowed down 4 times. Memory grew 0.95 MB a minute, under the 1 MB budget. All budgets met.' },
+    },
+    'pt-BR': {
+      steps: [
+        ['Combina os limites', 'Define as metas antes, por exemplo pelo menos 45 fps mesmo para o 1% de quadros mais lentos.'],
+        ['Mede', 'Mede tempo de carregamento, taxa de quadros, travadas e memória, 3 vezes cada, também com o computador desacelerado.'],
+        ['Compara com os limites', 'Confere cada número contra a meta e guarda os dados brutos como prova.'],
+        ['Relatório com gráficos', 'Gráficos e números, com um aviso claro de que vêm de uma máquina de teste, não de celulares reais.'],
+      ],
+      result: { where: 'Pixel Swarm', text: 'Carrega em 3,1 s. O 1% de quadros mais lentos ainda rodou a 58 fps com a CPU 4 vezes mais lenta. A memória cresceu 0,95 MB por minuto, abaixo do limite de 1 MB. Todas as metas cumpridas.' },
+    },
+  },
+};

@@ -1,0 +1,22 @@
+# fix.diff
+--- a/js/app.js
++++ b/js/app.js
+@@ -94,7 +94,7 @@
+     const saved = readSave(SAVE_KEY) || readSave(BACKUP_KEY); // main slot broken -> use the backup
+     if (saved) s = Object.assign(s, saved.data && saved.v ? saved.data : saved); // (older saves had no wrapper)
+     s.settings = Object.assign({}, DEFAULT_STATE.settings, s.settings);
+-    s.stats = Object.assign({}, s.stats, DEFAULT_STATE.stats);
++    s.stats = Object.assign({}, DEFAULT_STATE.stats, s.stats);
+     s.event = Object.assign({}, DEFAULT_STATE.event, s.event);
+     if (!s.playerId) s.playerId = makePlayerId();
+     return s;
+
+# Regression test, with the bug
+FAIL first load: screen says "Levels won: 0" (expected 12); saved stats = {"levels":0,"firstTry":0,"perfect":0,"hard":0,"pixels":0,"boosters":0,"coinsEarned":0,"daily":0,"eventWins":0}
+FAIL after F5: screen says "Levels won: 0" (expected 12); saved stats = {"levels":0,"firstTry":0,"perfect":0,"hard":0,"pixels":0,"boosters":0,"coinsEarned":0,"daily":0,"eventWins":0}
+RESULT: FAIL - achievements were reset to the defaults
+
+# Regression test, with the fix
+ok   first load: screen says "Levels won: 12" (expected 12); saved stats = {"levels":12,"hard":2,"boosters":3,"daily":4,"coinsEarned":560,"firstTry":7,"perfect":5,"pixels":4321,"eventWins":1}
+ok   after F5: screen says "Levels won: 12" (expected 12); saved stats = {"levels":12,"hard":2,"boosters":3,"daily":4,"coinsEarned":560,"firstTry":7,"perfect":5,"pixels":4321,"eventWins":1}
+RESULT: PASS

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { DEMO, FEATURED, NEWS, RECOMMENDATIONS, UNRELEASED_GAMES, GAMES, LINKS, LOCALES, PROJECTS, QA_SKILLS } from './content.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { bars, flow, snippet } from './diagrams.mjs';
+import { DEMO, EXPLAINERS, FEATURED, NEWS, RECOMMENDATIONS, UNRELEASED_GAMES, GAMES, LINKS, LOCALES, PROJECTS, QA_SKILLS, SKILL_FLOWS } from './content.mjs';
 
 // A fingerprint of the stylesheet, added to its URL so browsers fetch the new file after every change
 // instead of reusing a cached copy that no longer matches the page.
@@ -63,6 +64,32 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
     return `<img class="${cls}" src="${base}media/${name}.webp" width="${w}" height="${h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}>`;
   };
 
+  const x = t.explain;
+  // Explain buttons start hidden: the page script shows them, so without JavaScript there is no dead button.
+  const explainButton = (id, cls = 'btn btn-primary') =>
+    `<button class="${cls} explain-open" type="button" data-explain="${id}" hidden>${icon('layers')}<span>${esc(x.open)}</span></button>`;
+  const stepMedia = (s) => {
+    if (s.pic) return img(s.pic, s[code].alt, 'explain-img');
+    if (s.snippet) return snippet(s.snippet);
+    if (s.bars) return bars(s.bars.rows.map((r) => ({ label: r[code], value: r.value })), s.bars.max);
+    return s.svg ? flow(s.svg[1][code], { label: s[code].simple.title, ...(s.svg[2] || {}) }) : '';
+  };
+  const readExcerpt = (file) => readFileSync(new URL(`./explainers/${file}`, import.meta.url), 'utf8');
+  const explainData = Object.fromEntries(
+    Object.entries(EXPLAINERS).map(([id, e]) => [id, {
+      title: e[code].title,
+      tools: e.tools || [],
+      code: e.code ? { label: e[code].code, text: readExcerpt(e.code) } : null,
+      report: e.report ? { label: e[code].report, src: base + e.report } : null,
+      github: e.github || null,
+      // The videos are made outside this repo and copied into public/media/explainers; an explainer without one has no Watch tab.
+      watch: existsSync(new URL(`../public/media/explainers/${id}-${code}.mp4`, import.meta.url))
+        ? { label: x.watch, src: `${base}media/explainers/${id}-${code}.mp4`, poster: `${base}media/explainers/${id}-${code}.webp` }
+        : null,
+      steps: e.steps.map((s) => ({ media: stepMedia(s), simple: s[code].simple, tech: s[code].tech })),
+    }]),
+  );
+
   const langLinks = Object.values(LOCALES)
     .map((l) =>
       l.lang === code
@@ -112,6 +139,15 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
             <details>
               <summary><code>${esc(name)}</code></summary>
               <p>${esc(sl.items[name])}</p>
+              <div class="skill-flow">
+                <p class="skill-flow-title">${esc(x.how)}</p>
+                ${flow(SKILL_FLOWS[name][code].steps, { label: `${x.how}: ${name}`, loop: SKILL_FLOWS[name].loop, loopLabel: SKILL_FLOWS[name].loopLabel })}
+              </div>
+              <div class="skill-result">
+                <p class="skill-flow-title">${esc(x.result)} · ${esc(SKILL_FLOWS[name][code].result.where)}</p>
+                <p>${esc(SKILL_FLOWS[name][code].result.text)}</p>
+              </div>
+              ${EXPLAINERS[name] ? `<p class="skill-explain">${explainButton(name, 'btn btn-ghost btn-sm')}</p>` : ''}
               <a class="news-link" href="${QA_SKILLS.base}${name}" target="_blank" rel="noopener"><span>${esc(sl.link)}</span>${icon('arrow', 'icon icon-sm')}<span class="sr-only">: ${esc(name)} ${esc(t.projects.opensNew)}</span></a>
             </details>
           </li>`).join('')}
@@ -340,7 +376,8 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
         <p>${esc(d.text)}</p>
         <p class="badges">${d.tags.map((g) => `<span class="badge">${esc(g)}</span>`).join('')}</p>
         <p class="actions">
-          ${ext(base + DEMO.report, d.report, 'btn btn-primary', null).replace('</span><span class="sr-only">', `</span>${icon('arrow', 'icon icon-after')}<span class="sr-only">`)}
+          ${explainButton('automation-demo')}
+          ${ext(base + DEMO.report, d.report, 'btn btn-ghost', null).replace('</span><span class="sr-only">', `</span>${icon('arrow', 'icon icon-after')}<span class="sr-only">`)}
           ${ext(DEMO.code, d.code, 'btn btn-ghost', 'code')}
           ${ext(DEMO.game, d.play, 'btn btn-ghost', 'external')}
         </p>
@@ -395,6 +432,203 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
   <p class="game-dialog-foot">${esc(t.games.footage)}: <span class="game-channel"></span> (YouTube)</p>
 </dialog>
 
+<dialog class="game-dialog explain-dialog" id="explain-dialog" aria-labelledby="explain-title" data-mode="simple">
+  <div class="explain-head">
+    <h2 id="explain-title"></h2>
+    <div class="explain-mode" role="group" aria-label="${esc(x.mode)}">
+      <button type="button" data-mode="simple" aria-pressed="true">${esc(x.simple)}</button>
+      <button type="button" data-mode="tech" aria-pressed="false">${esc(x.technical)}</button>
+    </div>
+    <button class="btn btn-ghost btn-sm explain-close" type="button">${esc(x.close)}</button>
+  </div>
+  <div class="explain-tech-bar">
+    <ul class="explain-tools" aria-label="${esc(x.tools)}"></ul>
+    <a class="news-link explain-github" href="#" target="_blank" rel="noopener"><span>${esc(x.github)}</span>${icon('arrow', 'icon icon-sm')}<span class="sr-only"> ${esc(t.projects.opensNew)}</span></a>
+  </div>
+  <div class="explain-tabs" role="tablist" aria-label="${esc(x.tabs)}">
+    <button type="button" role="tab" id="explain-tab-walk" aria-controls="explain-panel-walk" data-tab="walk">${esc(x.walkthrough)}</button>
+    <button type="button" role="tab" id="explain-tab-watch" aria-controls="explain-panel-watch" data-tab="watch"></button>
+    <button type="button" role="tab" id="explain-tab-code" aria-controls="explain-panel-code" data-tab="code" data-tech></button>
+    <button type="button" role="tab" id="explain-tab-report" aria-controls="explain-panel-report" data-tab="report" data-tech></button>
+  </div>
+  <div class="explain-panel" id="explain-panel-walk" role="tabpanel" aria-labelledby="explain-tab-walk">
+    <div class="explain-step" aria-live="polite">
+      <div class="explain-media"></div>
+      <div class="explain-text"><h3></h3><p></p></div>
+    </div>
+    <div class="explain-nav">
+      <button class="btn btn-ghost btn-sm explain-back" type="button">${esc(x.back)}</button>
+      <ol class="explain-dots" aria-label="${esc(x.steps)}"></ol>
+      <span class="explain-count"></span>
+      <button class="btn btn-primary btn-sm explain-next" type="button">${esc(x.next)}</button>
+    </div>
+  </div>
+  <div class="explain-panel" id="explain-panel-watch" role="tabpanel" aria-labelledby="explain-tab-watch" hidden>
+    <div class="explain-video"></div>
+  </div>
+  <div class="explain-panel" id="explain-panel-code" role="tabpanel" aria-labelledby="explain-tab-code" hidden>
+    <pre class="explain-code" tabindex="0"><code></code></pre>
+  </div>
+  <div class="explain-panel" id="explain-panel-report" role="tabpanel" aria-labelledby="explain-tab-report" hidden>
+    <iframe class="explain-report" title="" loading="lazy"></iframe>
+  </div>
+</dialog>
+<script type="application/json" id="explain-data">${JSON.stringify(explainData).replace(/</g, '\\u003c')}</script>
+<script>
+// Explain window: walks through an automation or skill step by step, in a Simple or Technical view.
+(function () {
+  var dialog = document.getElementById('explain-dialog');
+  if (!dialog.showModal) return; // Old browser: the buttons stay hidden.
+  var data = JSON.parse(document.getElementById('explain-data').textContent);
+  var media = dialog.querySelector('.explain-media');
+  var title = dialog.querySelector('.explain-text h3');
+  var text = dialog.querySelector('.explain-text p');
+  var dots = dialog.querySelector('.explain-dots');
+  var back = dialog.querySelector('.explain-back');
+  var next = dialog.querySelector('.explain-next');
+  var current = null, index = 0, opener = null;
+
+  function show(i) {
+    index = Math.max(0, Math.min(i, current.steps.length - 1));
+    var step = current.steps[index];
+    var words = step[dialog.dataset.mode];
+    media.innerHTML = step.media;
+    media.hidden = !step.media;
+    title.textContent = words.title;
+    text.textContent = words.text;
+    dialog.querySelector('.explain-count').textContent = (index + 1) + ' / ' + current.steps.length;
+    var focused = document.activeElement;
+    back.disabled = index === 0;
+    next.disabled = index === current.steps.length - 1;
+    // A button that turns off while focused would drop focus out of the window: hand it to the other one.
+    if (focused === next && next.disabled) back.focus();
+    if (focused === back && back.disabled) next.focus();
+    [].forEach.call(dots.querySelectorAll('button'), function (b, n) {
+      if (n === index) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+  }
+  var tabs = [].slice.call(dialog.querySelectorAll('[role=tab]'));
+  var reportFrame = dialog.querySelector('iframe.explain-report');
+  function tabAvailable(b) {
+    if (b.hidden) return false;
+    return true;
+  }
+  function selectTab(name) {
+    tabs.forEach(function (b) {
+      var on = b.dataset.tab === name;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (name === 'report' && reportFrame.getAttribute('src') !== current.report.src) reportFrame.src = current.report.src;
+    var holder = dialog.querySelector('.explain-video');
+    var old = holder.querySelector('video');
+    if (name !== 'watch') { if (old) old.pause(); return; }
+    if (old) return;
+    // The video exists only while its tab is open, so nothing is downloaded before a visitor asks for it.
+    var video = document.createElement('video');
+    video.controls = true;
+    video.muted = true; // The videos are silent.
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.poster = current.watch.poster;
+    video.setAttribute('aria-label', current.watch.label + ': ' + current.title);
+    video.src = current.watch.src;
+    holder.replaceChildren(video);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(function () {});
+  }
+  function dropVideo() {
+    var v = dialog.querySelector('.explain-video video');
+    if (v) { v.pause(); v.remove(); }
+  }
+  function layoutTabs() {
+    var tech = dialog.dataset.mode === 'tech';
+    tabs.forEach(function (b) {
+      var part = b.dataset.tab === 'walk' ? true : current[b.dataset.tab];
+      b.hidden = !part || (b.hasAttribute('data-tech') && !tech);
+      if (part && part.label) b.textContent = part.label;
+    });
+    dialog.querySelector('.explain-tabs').hidden = tabs.filter(tabAvailable).length < 2;
+    dialog.querySelector('.explain-tech-bar').hidden = !tech;
+    var selected = tabs.filter(function (b) { return b.getAttribute('aria-selected') === 'true'; })[0];
+    if (!selected || selected.hidden) selectTab('walk');
+  }
+  tabs.forEach(function (b, n) {
+    b.addEventListener('click', function () { selectTab(b.dataset.tab); });
+    b.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      e.stopPropagation();
+      var open = tabs.filter(tabAvailable);
+      var to = open[(open.indexOf(b) + (e.key === 'ArrowRight' ? 1 : open.length - 1)) % open.length];
+      to.focus();
+      selectTab(to.dataset.tab);
+    });
+  });
+  function setMode(mode) {
+    dialog.dataset.mode = mode;
+    [].forEach.call(dialog.querySelectorAll('.explain-mode button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    });
+    if (current) { layoutTabs(); show(index); }
+  }
+
+  document.querySelectorAll('.explain-open').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      opener = button;
+      current = data[button.dataset.explain];
+      dialog.querySelector('h2').textContent = current.title;
+      dots.replaceChildren.apply(dots, current.steps.map(function (s, n) {
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', (n + 1) + ': ' + s.simple.title);
+        b.addEventListener('click', function () { show(n); });
+        li.appendChild(b);
+        return li;
+      }));
+      dialog.querySelector('.explain-tools').replaceChildren.apply(dialog.querySelector('.explain-tools'), current.tools.map(function (name) {
+        var li = document.createElement('li');
+        li.textContent = name;
+        return li;
+      }));
+      var gh = dialog.querySelector('.explain-github');
+      gh.hidden = !current.github;
+      if (current.github) gh.href = current.github;
+      dialog.querySelector('.explain-code code').textContent = current.code ? current.code.text : '';
+      reportFrame.removeAttribute('src');
+      dropVideo();
+      reportFrame.title = current.report ? current.report.label : '';
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+      layoutTabs();
+      show(0);
+      dialog.showModal();
+    });
+  });
+  [].forEach.call(dialog.querySelectorAll('.explain-mode button'), function (b) {
+    b.addEventListener('click', function () { setMode(b.dataset.mode); });
+  });
+  back.addEventListener('click', function () { show(index - 1); });
+  next.addEventListener('click', function () { show(index + 1); });
+  dialog.addEventListener('keydown', function (e) {
+    if (document.getElementById('explain-panel-walk').hidden) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+  });
+  dialog.querySelector('.explain-close').addEventListener('click', function () { dialog.close(); });
+  // Close only on clicks outside the window's box, not on its own padding or empty space.
+  dialog.addEventListener('click', function (e) {
+    if (e.target !== dialog) return;
+    var r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    dropVideo();
+    if (opener) opener.focus({ preventScroll: true });
+  });
+})();
+</script>
 <script>
 // Game cards: silent previews that play only while visible, and a window that plays the clip with sound controls.
 (function () {

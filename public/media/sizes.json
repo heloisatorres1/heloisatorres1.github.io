@@ -34,5 +34,45 @@
   "cosplay-runway": [
     800,
     500
+  ],
+  "explainers/demo-open": [
+    430,
+    900
+  ],
+  "explainers/demo-play": [
+    430,
+    900
+  ],
+  "explainers/demo-win": [
+    430,
+    900
+  ],
+  "explainers/demo-report": [
+    1100,
+    760
+  ],
+  "explainers/td-product": [
+    1000,
+    626
+  ],
+  "explainers/td-cases": [
+    998,
+    403
+  ],
+  "explainers/td-failure": [
+    1000,
+    562
+  ],
+  "explainers/rca-refresh": [
+    800,
+    844
+  ],
+  "explainers/evidence-gear": [
+    720,
+    296
+  ],
+  "explainers/evidence-report": [
+    1100,
+    760
   ]
 }

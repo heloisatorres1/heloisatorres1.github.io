@@ -1,0 +1,14 @@
+"ID","Feature","Title","Type","Technique","Priority","Priority reason","Preconditions","Steps","Test data","Expected result","Automation level","Automation reason","CI stage","Source","Assumption","Status"
+"TC-LOGIN-001","Login","Standard user logs in and sees the product list","happy","equivalence-partitioning","P1","Login gates the whole shop","Logged out, on https://www.saucedemo.com/","1. Type the username
+2. Type the password
+3. Click Login","standard_user / secret_sauce","1. URL is https://www.saucedemo.com/inventory.html
+2. The title 'Products' is shown
+3. 6 products are listed","ui","Main journey, runs on every change","push","R-LOGIN-3","","approved"
+"TC-LOGIN-002","Login","Login with both fields empty asks for the username","negative","equivalence-partitioning","P2","Common mistake; message must guide the user","Logged out, on https://www.saucedemo.com/","1. Leave both fields empty
+2. Click Login","","1. Message 'Epic sadface: Username is required' is shown
+2. URL stays https://www.saucedemo.com/","ui","Exact message, stable, cheap to run","pr","R-LOGIN-1","","suggested"
+"TC-LOGIN-003","Login","Login without a password asks for the password","negative","equivalence-partitioning","P2","Common mistake; message must guide the user","Logged out, on https://www.saucedemo.com/","1. Type the username
+2. Leave the password empty
+3. Click Login","standard_user / (empty)","1. Message 'Epic sadface: Password is required' is shown
+2. URL stays https://www.saucedemo.com/","ui","Exact message, stable","pr","R-LOGIN-2","","suggested"
+# … 51 more cases
