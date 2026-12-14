@@ -179,7 +179,8 @@ export const LOCALES = {
       play: 'Play the game',
       videoLabel: 'Video of the Playwright test playing a Medium level of Pixel Swarm, from the start of the level to the Level Complete pop-up.',
     },
-    explain: { open: 'Explain it', close: 'Close', mode: 'View', simple: 'Simple', technical: 'Technical', back: 'Back', next: 'Next', steps: 'Steps', tabs: 'Sections', walkthrough: 'Walkthrough', tools: 'Tools', github: 'View on GitHub', how: 'How it works', watch: 'Watch video', result: 'Real result' },
+    explain: { open: 'Explain it', close: 'Close', mode: 'View', simple: 'Simple', technical: 'Technical', back: 'Back', next: 'Next', steps: 'Steps', tabs: 'Sections', walkthrough: 'Walkthrough', tools: 'Tools', github: 'View on GitHub', how: 'How it works', watch: 'Watch video', result: 'Real result', why: 'Why it mattered:' },
+    team: { eyebrow: 'Team workflow automations', heading: 'Automations I built for a game QA team', text: 'Slack, ClickUp, Zapier and Claude working together, so bugs reached the right people at the right time and nobody had to copy them by hand.', note: 'These examples are recreated with made-up data: the originals were internal to the team.' },
     news: { heading: 'Latest updates', eyebrow: "What's new in my projects", more: 'See it' },
     contact: {
       heading: "Let's talk about quality.",
@@ -366,7 +367,8 @@ export const LOCALES = {
       play: 'Jogar o jogo',
       videoLabel: 'Vídeo do teste em Playwright jogando uma fase Média do Pixel Swarm, do início da fase até o pop-up de Level Complete.',
     },
-    explain: { open: 'Explicar', close: 'Fechar', mode: 'Visão', simple: 'Simples', technical: 'Técnica', back: 'Voltar', next: 'Próximo', steps: 'Etapas', tabs: 'Seções', walkthrough: 'Passo a passo', tools: 'Ferramentas', github: 'Ver no GitHub', how: 'Como funciona', watch: 'Ver vídeo', result: 'Resultado real' },
+    explain: { open: 'Explicar', close: 'Fechar', mode: 'Visão', simple: 'Simples', technical: 'Técnica', back: 'Voltar', next: 'Próximo', steps: 'Etapas', tabs: 'Seções', walkthrough: 'Passo a passo', tools: 'Ferramentas', github: 'Ver no GitHub', how: 'Como funciona', watch: 'Ver vídeo', result: 'Resultado real', why: 'Por que importava:' },
+    team: { eyebrow: 'Automações do time', heading: 'Automações que criei para um time de QA de jogos', text: 'Slack, ClickUp, Zapier e Claude trabalhando juntos, para os bugs chegarem às pessoas certas na hora certa sem ninguém copiar nada à mão.', note: 'Estes exemplos foram recriados com dados fictícios: os originais eram internos do time.' },
     news: { heading: 'Novidades', eyebrow: 'O que há de novo nos meus projetos', more: 'Ver' },
     contact: {
       heading: 'Vamos conversar sobre qualidade.',
@@ -1081,6 +1083,289 @@ export const EXPLAINERS = {
       }
     ]
   },
+  "bug-report-emote": {
+    "tools": [
+      "Claude",
+      "Slack",
+      "ClickUp",
+      "Bug template"
+    ],
+    "en": {
+      "title": "How the bug report emote works"
+    },
+    "pt-BR": {
+      "title": "Como funciona o reporte de bug por emote"
+    },
+    "steps": [
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "Emote on a message",
+              "Claude writes the bug",
+              "Bug filed in ClickUp"
+            ],
+            "pt-BR": [
+              "Emote numa mensagem",
+              "O Claude escreve o bug",
+              "Bug registrado no ClickUp"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "What it does",
+            "text": "Anyone on the team reacts to a chat message with the bug emote. The bug lands in the bug tracker, fully written, without anyone copying it by hand."
+          },
+          "tech": {
+            "title": "Trigger and tools",
+            "text": "Claude ran on my computer with access to Slack and ClickUp. A reaction with the bug emote on a message was the trigger; a person still decides what counts as a bug."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "O que faz",
+            "text": "Qualquer pessoa do time reage a uma mensagem do chat com o emote de bug. O bug vai para o rastreador de bugs, todo escrito, sem ninguém copiar nada à mão."
+          },
+          "tech": {
+            "title": "Gatilho e ferramentas",
+            "text": "O Claude rodava no meu computador com acesso ao Slack e ao ClickUp. Uma reação com o emote de bug numa mensagem era o gatilho; quem decide o que é bug continua sendo uma pessoa."
+          }
+        }
+      },
+      {
+        "pic": "explainers/team-emote-message",
+        "en": {
+          "alt": "Recreated chat message: QA 1 describes a coin counter bug in Game A, with a video and a bug emote reaction.",
+          "simple": {
+            "title": "Someone reacts with the bug emote",
+            "text": "Here a tester describes a coin bug and attaches a video. One bug reaction is all it takes."
+          },
+          "tech": {
+            "title": "The trigger",
+            "text": "The reaction marks the message. Claude reads the text and any video or screenshot attached to it."
+          }
+        },
+        "pt-BR": {
+          "alt": "Mensagem de chat recriada: QA 1 descreve um bug no contador de moedas do Game A, com vídeo e uma reação de emote de bug.",
+          "simple": {
+            "title": "Alguém reage com o emote de bug",
+            "text": "Aqui um testador descreve um bug de moedas e anexa um vídeo. Uma reação de bug é o suficiente."
+          },
+          "tech": {
+            "title": "O gatilho",
+            "text": "A reação marca a mensagem. O Claude lê o texto e qualquer vídeo ou captura de tela anexado."
+          }
+        }
+      },
+      {
+        "pic": "explainers/team-bug-task",
+        "en": {
+          "alt": "Recreated bug ticket: title, status, severity, steps, actual result, expected result, the video and a link to the chat message.",
+          "simple": {
+            "title": "Claude writes a complete bug",
+            "text": "Title, steps, actual result and expected result, with the video attached and a link back to the chat message."
+          },
+          "tech": {
+            "title": "The same template every time",
+            "text": "Every bug follows one format, so developers always find the same fields. The attachment comes along, and the chat link keeps the original conversation one click away."
+          }
+        },
+        "pt-BR": {
+          "alt": "Bug recriado: título, status, severidade, passos, resultado obtido, resultado esperado, o vídeo e o link da mensagem do chat.",
+          "simple": {
+            "title": "O Claude escreve um bug completo",
+            "text": "Título, passos, resultado obtido e esperado, com o vídeo anexado e um link de volta para a mensagem do chat."
+          },
+          "tech": {
+            "title": "O mesmo modelo sempre",
+            "text": "Todo bug segue o mesmo formato, então os desenvolvedores sempre encontram os mesmos campos. O anexo vai junto, e o link do chat mantém a conversa original a um clique."
+          }
+        }
+      },
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "Bug said in chat",
+              "Ticket in seconds",
+              "Nothing lost"
+            ],
+            "pt-BR": [
+              "Bug dito no chat",
+              "Ticket em segundos",
+              "Nada se perde"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "Why it helped",
+            "text": "Bugs mentioned in chat are easy to forget. Here each one became a complete ticket in seconds, written the same way every time."
+          },
+          "tech": {
+            "title": "Design choices",
+            "text": "A person decides what is a bug (the emote); the AI only does the writing. Keeping the chat link means nobody loses the context of the report."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "Por que ajudou",
+            "text": "Bugs citados no chat são fáceis de esquecer. Aqui cada um virava um ticket completo em segundos, escrito sempre do mesmo jeito."
+          },
+          "tech": {
+            "title": "Escolhas de design",
+            "text": "Uma pessoa decide o que é bug (o emote); a IA só escreve. Guardar o link do chat faz ninguém perder o contexto do reporte."
+          }
+        }
+      }
+    ]
+  },
+  "weekly-report": {
+    "tools": [
+      "Claude",
+      "Scheduled task",
+      "ClickUp",
+      "Slack",
+      "Notion"
+    ],
+    "en": {
+      "title": "How the weekly QA report works"
+    },
+    "pt-BR": {
+      "title": "Como funciona o relatório semanal de QA"
+    },
+    "steps": [
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "Friday 18:00",
+              "Read ClickUp and Slack",
+              "Post on Slack",
+              "Save in Notion"
+            ],
+            "pt-BR": [
+              "Sexta 18:00",
+              "Lê ClickUp e Slack",
+              "Publica no Slack",
+              "Salva no Notion"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "What it does",
+            "text": "Every Friday evening, a summary of the QA week is written and shared with the team automatically."
+          },
+          "tech": {
+            "title": "Schedule and tools",
+            "text": "A scheduled task on my computer started Claude every Friday at 18:00, Brasília time. Claude read ClickUp and the team's Slack channels, then wrote to Slack and Notion."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "O que faz",
+            "text": "Toda sexta à noite, um resumo da semana de QA é escrito e compartilhado com o time automaticamente."
+          },
+          "tech": {
+            "title": "Agendamento e ferramentas",
+            "text": "Uma tarefa agendada no meu computador iniciava o Claude toda sexta às 18:00, horário de Brasília. O Claude lia o ClickUp e os canais do Slack do time, e depois escrevia no Slack e no Notion."
+          }
+        }
+      },
+      {
+        "svg": [
+          "flow",
+          {
+            "en": [
+              "ClickUp: bugs found per game",
+              "Slack: tests performed",
+              "One weekly summary"
+            ],
+            "pt-BR": [
+              "ClickUp: bugs por jogo",
+              "Slack: testes feitos",
+              "Um resumo da semana"
+            ]
+          }
+        ],
+        "en": {
+          "simple": {
+            "title": "It reads the week",
+            "text": "Claude counts the bugs found in each game and lists the tests the team performed that week."
+          },
+          "tech": {
+            "title": "What it reads",
+            "text": "ClickUp gives the bugs found that week in each game; the Slack channels give the tests that were run. Claude puts both together."
+          }
+        },
+        "pt-BR": {
+          "simple": {
+            "title": "Lê a semana",
+            "text": "O Claude conta os bugs encontrados em cada jogo e lista os testes que o time fez naquela semana."
+          },
+          "tech": {
+            "title": "O que ele lê",
+            "text": "O ClickUp dá os bugs encontrados na semana em cada jogo; os canais do Slack dão os testes que foram feitos. O Claude junta os dois."
+          }
+        }
+      },
+      {
+        "pic": "explainers/team-weekly-message",
+        "en": {
+          "alt": "Recreated chat post from the QA bot on Friday at 18:00: bugs found this week in Game A and Game B, and the tests performed.",
+          "simple": {
+            "title": "Posted for the team",
+            "text": "A short message on Slack with the bugs found in each game and the tests performed."
+          },
+          "tech": {
+            "title": "The Slack post",
+            "text": "The same format every week makes changes easy to spot. The numbers in this picture are samples."
+          }
+        },
+        "pt-BR": {
+          "alt": "Mensagem de chat recriada do bot de QA na sexta às 18:00: bugs encontrados na semana no Game A e no Game B, e os testes feitos.",
+          "simple": {
+            "title": "Publicado para o time",
+            "text": "Uma mensagem curta no Slack com os bugs encontrados em cada jogo e os testes feitos."
+          },
+          "tech": {
+            "title": "A mensagem no Slack",
+            "text": "O mesmo formato toda semana deixa as mudanças fáceis de ver. Os números desta imagem são exemplos."
+          }
+        }
+      },
+      {
+        "pic": "explainers/team-weekly-doc",
+        "en": {
+          "alt": "Recreated page in a notes app: QA weekly report for week 48, with bugs found per game and the tests performed.",
+          "simple": {
+            "title": "Saved in Notion",
+            "text": "The same report becomes a Notion page, so the weeks can be compared later."
+          },
+          "tech": {
+            "title": "History in Notion",
+            "text": "One page per week, created by the automation, so the team can look back at any week."
+          }
+        },
+        "pt-BR": {
+          "alt": "Página recriada num app de notas: relatório semanal de QA da semana 48, com bugs por jogo e os testes feitos.",
+          "simple": {
+            "title": "Salvo no Notion",
+            "text": "O mesmo relatório vira uma página no Notion, para comparar as semanas depois."
+          },
+          "tech": {
+            "title": "Histórico no Notion",
+            "text": "Uma página por semana, criada pela automação, para o time consultar qualquer semana."
+          }
+        }
+      }
+    ]
+  },
 };
 
 /**
@@ -1334,3 +1619,144 @@ export const SKILL_FLOWS = {
     },
   },
 };
+
+/**
+ * Team workflow automations built for a game QA team. The originals were internal, so the site shows
+ * them recreated with made-up data. Each flow step is [title, how it works]. explain: an EXPLAINERS id.
+ */
+export const TEAM_AUTOMATIONS = [
+  {
+    id: 'ready-for-test',
+    tools: ['Zapier', 'ClickUp automations', 'Slack'],
+    en: {
+      name: 'Ready for test alert',
+      flow: [
+        ['Bug moved to Ready for test', 'A developer finishes the fix and moves the bug on the ClickUp board.'],
+        ['Message on Slack', 'First with Zapier, later with ClickUp\'s own automations, a message goes out with the bug link.'],
+        ['Testers start right away', 'QA knows the fix is ready without watching the board.'],
+      ],
+      why: 'Fixes were tested sooner, because nobody had to keep checking the board to know a bug was ready.',
+    },
+    'pt-BR': {
+      name: 'Aviso de pronto para teste',
+      flow: [
+        ['Bug movido para Ready for test', 'Um desenvolvedor termina a correção e move o bug no quadro do ClickUp.'],
+        ['Mensagem no Slack', 'Primeiro com o Zapier, depois com as automações do próprio ClickUp, sai uma mensagem com o link do bug.'],
+        ['Testadores começam na hora', 'O QA sabe que a correção está pronta sem ficar olhando o quadro.'],
+      ],
+      why: 'As correções eram testadas mais cedo, porque ninguém precisava ficar conferindo o quadro para saber que um bug estava pronto.',
+    },
+  },
+  {
+    id: 'bug-report-emote',
+    tools: ['Claude', 'Slack', 'ClickUp'],
+    explain: 'bug-report-emote',
+    en: {
+      name: 'Bug report from an emote',
+      flow: [
+        ['Emote on a Slack message', 'Someone reacts with the bug emote to a message that describes a bug.'],
+        ['Claude writes the bug', 'Claude, running on my computer, writes the title, steps, actual result and expected result.'],
+        ['Bug filed in ClickUp', 'With the video or screenshot attached, when there is one, and the link to the Slack message.'],
+      ],
+      why: 'Bugs mentioned in chat became complete, consistent reports in seconds, and none got lost in the conversation.',
+    },
+    'pt-BR': {
+      name: 'Reporte de bug por emote',
+      flow: [
+        ['Emote numa mensagem do Slack', 'Alguém reage com o emote de bug a uma mensagem que descreve um bug.'],
+        ['O Claude escreve o bug', 'O Claude, rodando no meu computador, escreve o título, os passos, o resultado obtido e o esperado.'],
+        ['Bug registrado no ClickUp', 'Com o vídeo ou a captura de tela anexados, quando existem, e o link da mensagem do Slack.'],
+      ],
+      why: 'Bugs citados no chat viravam reportes completos e padronizados em segundos, e nenhum se perdia na conversa.',
+    },
+  },
+  {
+    id: 'pending-build-alert',
+    tools: ['ClickUp', 'Slack'],
+    en: {
+      name: 'Pending build alert',
+      flow: [
+        ['Bug waits in Pending build', 'The fix is done, but the bug is waiting in Pending build for a new build.'],
+        ['More than 1 hour?', 'The automation checks how long the bug has been waiting.'],
+        ['Alert in the game channel', 'A message with the bug link, its title and the name of the developer who fixed it.'],
+      ],
+      why: 'Fixes stuck waiting for a build were noticed within an hour, and the right person knew it was their turn.',
+    },
+    'pt-BR': {
+      name: 'Alerta de build pendente',
+      flow: [
+        ['Bug esperando em Pending build', 'A correção está pronta, mas o bug espera em Pending build por uma nova build.'],
+        ['Mais de 1 hora?', 'A automação confere há quanto tempo o bug está esperando.'],
+        ['Alerta no canal do jogo', 'Uma mensagem com o link do bug, o título e o nome do desenvolvedor que corrigiu.'],
+      ],
+      why: 'Correções paradas esperando build eram percebidas em até uma hora, e a pessoa certa sabia que era a vez dela.',
+    },
+  },
+  {
+    id: 'weekly-report',
+    tools: ['Claude', 'ClickUp', 'Slack', 'Notion'],
+    explain: 'weekly-report',
+    en: {
+      name: 'Weekly QA report',
+      flow: [
+        ['Every Friday at 18:00 BRT', 'A scheduled run starts Claude on my computer.'],
+        ['Claude reads the week', 'It reads ClickUp and the Slack channels: bugs found in each game and the tests performed.'],
+        ['Posted on Slack and Notion', 'A summary message for the team, and a Notion page to keep the history.'],
+      ],
+      why: 'The whole team saw the QA week at a glance, with a history to compare weeks, and nobody had to write it by hand.',
+    },
+    'pt-BR': {
+      name: 'Relatório semanal de QA',
+      flow: [
+        ['Toda sexta às 18:00 (Brasília)', 'Uma execução agendada inicia o Claude no meu computador.'],
+        ['O Claude lê a semana', 'Lê o ClickUp e os canais do Slack: bugs encontrados em cada jogo e os testes feitos.'],
+        ['Publicado no Slack e no Notion', 'Uma mensagem de resumo para o time e uma página no Notion para guardar o histórico.'],
+      ],
+      why: 'O time todo via a semana de QA num relance, com histórico para comparar as semanas, e ninguém precisava escrever à mão.',
+    },
+  },
+  {
+    id: 'feedback-emote',
+    tools: ['Claude', 'Slack', 'ClickUp'],
+    en: {
+      name: 'Feedback from an emote',
+      flow: [
+        ['Feedback emote on a message', 'Someone reacts with the feedback emote to a message with feedback about a game.'],
+        ['Claude picks it up', 'Claude reads the message and finds which game it belongs to.'],
+        ['Saved in the game\'s list', 'The feedback goes into that game\'s list in ClickUp.'],
+      ],
+      why: 'Good feedback from the team was kept for each game instead of disappearing in the chat.',
+    },
+    'pt-BR': {
+      name: 'Feedback por emote',
+      flow: [
+        ['Emote de feedback numa mensagem', 'Alguém reage com o emote de feedback a uma mensagem com feedback sobre um jogo.'],
+        ['O Claude pega a mensagem', 'O Claude lê a mensagem e descobre de qual jogo ela é.'],
+        ['Salvo na lista do jogo', 'O feedback vai para a lista daquele jogo no ClickUp.'],
+      ],
+      why: 'Os feedbacks bons do time ficavam guardados por jogo, em vez de sumirem no chat.',
+    },
+  },
+  {
+    id: 'critical-bug-alert',
+    tools: ['ClickUp', 'Slack'],
+    en: {
+      name: 'Major and critical bug alert',
+      flow: [
+        ['Major or critical bug reported', 'A bug is filed with the severity Major or Critical.'],
+        ['Team alerted at once', 'Developers and producers get a message straight away.'],
+        ['Fixed first', 'Everyone knows it has to be fixed as soon as possible.'],
+      ],
+      why: 'The most serious bugs were seen right away, which helped keep the games stable.',
+    },
+    'pt-BR': {
+      name: 'Alerta de bugs graves e críticos',
+      flow: [
+        ['Bug grave ou crítico reportado', 'Um bug é registrado com severidade Major ou Critical.'],
+        ['Time avisado na hora', 'Desenvolvedores e produtores recebem uma mensagem na mesma hora.'],
+        ['Corrigido primeiro', 'Todo mundo sabe que ele precisa ser corrigido o quanto antes.'],
+      ],
+      why: 'Os bugs mais graves eram vistos na hora, o que ajudava a manter os jogos estáveis.',
+    },
+  },
+];

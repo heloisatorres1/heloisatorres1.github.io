@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { bars, flow, snippet } from './diagrams.mjs';
-import { DEMO, EXPLAINERS, FEATURED, NEWS, RECOMMENDATIONS, UNRELEASED_GAMES, GAMES, LINKS, LOCALES, PROJECTS, QA_SKILLS, SKILL_FLOWS } from './content.mjs';
+import { DEMO, EXPLAINERS, FEATURED, NEWS, RECOMMENDATIONS, UNRELEASED_GAMES, GAMES, LINKS, LOCALES, PROJECTS, QA_SKILLS, SKILL_FLOWS, TEAM_AUTOMATIONS } from './content.mjs';
 
 // A fingerprint of the stylesheet, added to its URL so browsers fetch the new file after every change
 // instead of reusing a cached copy that no longer matches the page.
@@ -388,6 +388,22 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
         </video>
         ${pixel('sparkle', 'deco deco-tr', 3)}
       </div>
+    </article>
+
+    <article class="team" id="team-automations" aria-labelledby="team-title">
+      <p class="eyebrow">${esc(t.team.eyebrow)}</p>
+      <h3 id="team-title">${esc(t.team.heading)}</h3>
+      <p class="team-intro">${esc(t.team.text)}</p>
+      <p class="team-note">${esc(t.team.note)}</p>
+      <ul class="team-list">${TEAM_AUTOMATIONS.map((a) => `
+        <li class="team-card">
+          <h4>${esc(a[code].name)}</h4>
+          ${flow(a[code].flow, { label: a[code].name })}
+          <p class="team-why"><strong>${esc(x.why)}</strong> ${esc(a[code].why)}</p>
+          <ul class="team-tools" aria-label="${esc(x.tools)}">${a.tools.map((tool) => `<li>${esc(tool)}</li>`).join('')}</ul>
+          ${a.explain && EXPLAINERS[a.explain] ? `<p class="team-explain">${explainButton(a.explain, 'btn btn-ghost btn-sm')}</p>` : ''}
+        </li>`).join('')}
+      </ul>
     </article>
 
     <article class="skills-catalog" id="qa-skills-list" aria-labelledby="skills-catalog-title">

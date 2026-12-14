@@ -1,0 +1,33 @@
+/* Shared look of the recreated screens: a neutral app style, no product logos. */
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: #f3ece6; font: 15px/1.45 'Segoe UI', Arial, sans-serif; color: #24161f; }
+.mock { width: 760px; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(63, 15, 46, .15); }
+.label { padding: 6px 14px; background: #6e1d48; color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .02em; }
+.bar { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid #eadfd8; font-weight: 700; }
+.bar small { font-weight: 400; color: #7a6470; }
+.msg { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px 18px; }
+.avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 8px; background: #e2794f; color: #fff; font-weight: 700; font-size: 13px; }
+.avatar.bot { background: #6e1d48; }
+.who { font-weight: 700; }
+.who small { margin-left: 6px; font-weight: 400; color: #7a6470; }
+.tag { margin-left: 6px; padding: 1px 6px; border-radius: 4px; background: #eee; color: #555; font-size: 11px; font-weight: 600; }
+.video { display: flex; align-items: center; gap: 10px; width: 300px; margin-top: 8px; padding: 10px; border-radius: 8px; background: #2b1d26; color: #fff; }
+.video b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #2b1d26; }
+.reactions { display: flex; gap: 6px; margin-top: 8px; }
+.reaction { padding: 2px 10px; border-radius: 999px; border: 1px solid #d9cfc9; background: #faf7f5; font-size: 14px; }
+.reaction.on { border-color: #e2794f; background: #fde9df; font-weight: 600; }
+.link { color: #1d5fa8; text-decoration: underline; }
+.thread { margin: 0 18px 14px 70px; padding-left: 12px; border-left: 3px solid #eadfd8; }
+.task { padding: 18px 22px 22px; }
+.crumbs { color: #7a6470; font-size: 13px; }
+.task h1 { margin: 6px 0 14px; font-size: 22px; }
+.fields { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 6px 24px; margin-bottom: 14px; font-size: 13px; }
+.fields span { color: #7a6470; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 4px; font-weight: 600; }
+.task h2 { margin: 14px 0 4px; font-size: 15px; }
+.task ol, .task p { margin: 0; }
+.attach { display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; padding: 6px 10px; border: 1px solid #d9cfc9; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+th, td { padding: 7px 10px; border-bottom: 1px solid #eadfd8; text-align: left; }
+th { background: #faf3ee; font-size: 13px; }
+.note { margin-top: 12px; color: #7a6470; font-size: 13px; }

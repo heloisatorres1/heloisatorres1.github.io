@@ -74,5 +74,21 @@
   "explainers/evidence-report": [
     1100,
     760
+  ],
+  "explainers/team-bug-task": [
+    1140,
+    746
+  ],
+  "explainers/team-emote-message": [
+    1140,
+    402
+  ],
+  "explainers/team-weekly-doc": [
+    1140,
+    689
+  ],
+  "explainers/team-weekly-message": [
+    1140,
+    516
   ]
 }

@@ -257,12 +257,10 @@ for (const l of LOCALES) {
   test(`explain: the Watch tab plays each video in ${l.suffix} @subpath`, async ({ page }) => {
     for (const id of IDS) {
       await page.goto(l.path);
-      if (id === 'automation-demo') await page.locator('#automation-demo .explain-open').click();
-      else {
-        const row = page.locator('.skill-item', { has: page.locator(`code:text-is("${id}")`) });
-        await row.locator('summary').click();
-        await row.locator('.explain-open').click();
-      }
+      // Open from wherever the button lives: the demo box, a team card, or a (closed) skill card.
+      const row = page.locator('.skill-item', { has: page.locator(`code:text-is("${id}")`) });
+      if (await row.count()) await row.locator('summary').click();
+      await page.locator(`.explain-open[data-explain="${id}"]`).click();
       await dialog(page).locator('[role=tab][data-tab=watch]').click();
       const video = dialog(page).locator('video');
       await expect(video).toHaveAttribute('src', new RegExp(`media/explainers/${id}-${l.code}\\.mp4$`));
