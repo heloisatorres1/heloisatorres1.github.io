@@ -180,7 +180,7 @@ export const LOCALES = {
       videoLabel: 'Video of the Playwright test playing a Medium level of Pixel Swarm, from the start of the level to the Level Complete pop-up.',
     },
     explain: { open: 'Explain it', close: 'Close', mode: 'View', simple: 'Simple', technical: 'Technical', back: 'Back', next: 'Next', steps: 'Steps', tabs: 'Sections', walkthrough: 'Walkthrough', tools: 'Tools', github: 'View on GitHub', how: 'How it works', watch: 'Watch video', result: 'Real result', why: 'Why it mattered:' },
-    team: { eyebrow: 'Team workflow automations', heading: 'Automations I built for a game QA team', text: 'Slack, ClickUp, Zapier and Claude working together, so bugs reached the right people at the right time and nobody had to copy them by hand.', note: 'These examples are recreated with made-up data: the originals were internal to the team.' },
+    team: { eyebrow: 'Team workflow automations', heading: 'QA workflow automations', text: 'Slack, ClickUp, Zapier and Claude working together, so bugs reached the right people at the right time and nobody had to copy them by hand.', note: 'These examples are recreated with made-up data: the originals were internal to the team.' },
     news: { heading: 'Latest updates', eyebrow: "What's new in my projects", more: 'See it' },
     contact: {
       heading: "Let's talk about quality.",
@@ -368,7 +368,7 @@ export const LOCALES = {
       videoLabel: 'Vídeo do teste em Playwright jogando uma fase Média do Pixel Swarm, do início da fase até o pop-up de Level Complete.',
     },
     explain: { open: 'Explicar', close: 'Fechar', mode: 'Visão', simple: 'Simples', technical: 'Técnica', back: 'Voltar', next: 'Próximo', steps: 'Etapas', tabs: 'Seções', walkthrough: 'Passo a passo', tools: 'Ferramentas', github: 'Ver no GitHub', how: 'Como funciona', watch: 'Ver vídeo', result: 'Resultado real', why: 'Por que importava:' },
-    team: { eyebrow: 'Automações do time', heading: 'Automações que criei para um time de QA de jogos', text: 'Slack, ClickUp, Zapier e Claude trabalhando juntos, para os bugs chegarem às pessoas certas na hora certa sem ninguém copiar nada à mão.', note: 'Estes exemplos foram recriados com dados fictícios: os originais eram internos do time.' },
+    team: { eyebrow: 'Automações do time', heading: 'Automações de fluxo de QA', text: 'Slack, ClickUp, Zapier e Claude trabalhando juntos, para os bugs chegarem às pessoas certas na hora certa sem ninguém copiar nada à mão.', note: 'Estes exemplos foram recriados com dados fictícios: os originais eram internos do time.' },
     news: { heading: 'Novidades', eyebrow: 'O que há de novo nos meus projetos', more: 'Ver' },
     contact: {
       heading: 'Vamos conversar sobre qualidade.',
