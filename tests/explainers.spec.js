@@ -156,6 +156,7 @@ const SKILLS = ['test-design', 'root-cause-analysis', 'qa-evidence'];
 
 async function openSkill(page, id, path = 'en/') {
   await page.goto(path);
+  await page.locator('.skills-all > summary').click(); // the 12-skill list starts folded
   const row = page.locator('.skill-item', { has: page.locator(`code:text-is("${id}")`) });
   await row.locator('summary').click();
   await row.locator('.explain-open').click();
@@ -226,6 +227,7 @@ import { QA_SKILLS, SKILL_FLOWS } from '../src/content.mjs';
 for (const l of LOCALES) {
   test(`flows: every skill card shows its how-it-works diagram (${l.suffix}) @mobile`, async ({ page }) => {
     await page.goto(l.path);
+    await page.locator('.skills-all > summary').click(); // the 12-skill list starts folded
     const names = [...QA_SKILLS.any, ...QA_SKILLS.games];
     expect(Object.keys(SKILL_FLOWS).sort()).toEqual([...names].sort());
     for (const name of names) {
@@ -259,7 +261,10 @@ for (const l of LOCALES) {
       await page.goto(l.path);
       // Open from wherever the button lives: the demo box, a team card, or a (closed) skill card.
       const row = page.locator('.skill-item', { has: page.locator(`code:text-is("${id}")`) });
-      if (await row.count()) await row.locator('summary').click();
+      if (await row.count()) {
+        await page.locator('.skills-all > summary').click(); // the 12-skill list starts folded
+        await row.locator('summary').click();
+      }
       await page.locator(`.explain-open[data-explain="${id}"]`).click();
       await dialog(page).locator('[role=tab][data-tab=watch]').click();
       const video = dialog(page).locator('video');

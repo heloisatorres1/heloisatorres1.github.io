@@ -432,3 +432,39 @@ html:has(.game-dialog[open]) { overflow: hidden; }
 .team-explain .btn { cursor: pointer; }
 @media (max-width: 980px) { .team-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .team-list { grid-template-columns: 1fr; } }
+
+/* ---------- shorter page: open-to-work line, 3-up project cards, collapsed details ---------- */
+.available { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 6px 14px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); font: 600 0.95rem/1.3 var(--display); }
+.available-dot { width: 10px; height: 10px; border-radius: 50%; background: #2f8a57; box-shadow: 0 0 0 3px #d5eedf; flex: none; }
+
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card { gap: 14px; }
+.card h3 { font-size: 1.3rem; }
+.thumb { aspect-ratio: 16 / 9; }
+.cards + .note { margin-bottom: 0; }
+#web-testing-lab { margin-top: 24px; }
+#projects .cards { margin-top: 36px; }
+@media (max-width: 980px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+
+.team-steps summary, .skills-all > summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none; color: var(--plum); font-weight: 600; }
+.team-steps summary::-webkit-details-marker, .skills-all > summary::-webkit-details-marker { display: none; }
+.team-steps summary::after, .skills-all > summary::after { content: '+'; font: 700 1.2rem/1 var(--display); }
+.team-steps[open] summary::after, .skills-all[open] > summary::after { content: '\2212'; }
+.team-steps summary:hover, .skills-all > summary:hover { color: var(--plum-hover); text-decoration: underline; }
+.team-steps[open] .flow-box { margin-top: 6px; font-size: 0.95rem; }
+.skills-all > summary { padding: 4px 16px; border: 1px solid var(--plum); border-radius: 999px; background: var(--surface); }
+
+.news-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 980px) { .news-list { grid-template-columns: 1fr; } }
+
+/* ---------- topics bar: every section reachable from the header, on every screen size ---------- */
+.header-inner { flex-wrap: wrap; row-gap: 0; }
+.langs { margin-left: auto; }
+.nav { display: flex; order: 3; flex: 1 0 100%; margin: 0 0 0; gap: 4px 22px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; font-size: 0.95rem; }
+html { scroll-padding-top: 108px; }
+@media (max-width: 1120px) {
+  .nav { display: flex; mask-image: linear-gradient(to right, #000 85%, transparent); -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); padding-right: 40px; }
+}

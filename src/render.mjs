@@ -125,6 +125,7 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
             <p class="actions">
               ${ext(p.demo, c.primary, 'btn btn-primary btn-sm', null).replace('</span><span class="sr-only">', `</span>${icon('arrow', 'icon icon-after')}<span class="sr-only">`)}
               ${p.source ? ext(p.source, t.projects.source, 'btn btn-ghost btn-sm', 'code') : ''}
+              ${p.id === 'qa-skills' ? `<a class="btn btn-ghost btn-sm" href="#qa-skills-list" data-open="qa-skills-all">${esc(t.skillList.open)}</a>` : ''}
             </p>
           </div>
         </article>`;
@@ -171,7 +172,7 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
   const unreleasedGames = UNRELEASED_GAMES.map((g) => gameCard({ ...g, name: t.games.unreleased.titles[g.id] })).join('');
 
   const fmtDate = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString(code, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-  const news = NEWS.map((n) => `
+  const news = NEWS.slice(0, 3).map((n) => `
         <li class="news-item">
           <p class="news-meta"><time datetime="${n.date}">${esc(fmtDate(n.date))}</time><span class="badge">${esc(n.project)}</span></p>
           <h3>${esc(n[code].title)}</h3>
@@ -219,8 +220,11 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
     <nav class="nav" aria-label="${esc(t.nav.label)}">
       <a href="#about">${esc(t.nav.about)}</a>
       <a href="#experience">${esc(t.nav.experience)}</a>
-      <a href="#how-i-work">${esc(t.nav.how)}</a>
+      <a href="#games">${esc(t.nav.games)}</a>
+      <a href="#recommendations">${esc(t.nav.recommendations)}</a>
       <a href="#projects">${esc(t.nav.projects)}</a>
+      <a href="#how-i-work">${esc(t.nav.how)}</a>
+      <a href="#skills">${esc(t.nav.skills)}</a>
       <a href="#news">${esc(t.nav.news)}</a>
       <a href="#contact">${esc(t.nav.contact)}</a>
     </nav>
@@ -236,6 +240,7 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
       <h1 id="hero-title">${esc(t.hero.headline)}${pixel('sparkle', 'deco deco-title')}</h1>
       <p class="hero-name">Heloisa Oller Torres</p>
       <p class="hero-intro">${esc(t.hero.intro)}</p>
+      <p class="available"><span class="available-dot" aria-hidden="true"></span>${esc(t.hero.available)}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#projects">${esc(t.hero.explore)}${icon('arrow', 'icon icon-after')}</a>
         <a class="btn btn-ghost" href="#automation-demo">${icon('star')}<span>${esc(t.hero.demo)}</span></a>
@@ -273,21 +278,6 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
 
   <div class="wrap"><hr class="rule"></div>
 
-  <section class="wrap recommendations" id="recommendations" aria-labelledby="recs-title">
-    <p class="eyebrow">${esc(t.recommendations.eyebrow)}</p>
-    <h2 id="recs-title">${esc(t.recommendations.heading)}</h2>
-    <div class="quotes">${RECOMMENDATIONS.people.map((p) => `
-      <figure class="quote">
-        <blockquote lang="en"><p>${esc(p.quote)}</p></blockquote>${t.recommendations.translations ? `
-        <p class="quote-translation"><span>${esc(t.recommendations.translationLabel)}</span> ${esc(t.recommendations.translations[p.id])}</p>` : ''}
-        <figcaption><strong>${esc(p.name)}</strong><br>${esc(t.recommendations.roles[p.id])}<br><span class="quote-org">${esc(t.recommendations.orgs[p.id])}</span></figcaption>
-      </figure>`).join('')}
-    </div>
-    <p class="quotes-more"><a href="${esc(RECOMMENDATIONS.url)}" target="_blank" rel="noopener">${esc(t.recommendations.more)}</a></p>
-  </section>
-
-  <div class="wrap"><hr class="rule"></div>
-
   <section class="wrap games" id="games" aria-labelledby="games-title">
     <div class="games-head">
       <h2 id="games-title">${esc(t.games.heading)}${pixel('sparkle', 'deco deco-inline')}</h2>
@@ -304,40 +294,17 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
 
   <div class="wrap"><hr class="rule"></div>
 
-  <section class="wrap skills" id="skills" aria-labelledby="skills-title">
-    <h2 id="skills-title">${esc(t.skills.heading)}${pixel('sparkle', 'deco deco-inline')}</h2>
-    <dl class="skill-groups">${t.skills.groups.map(([name, items]) => `
-      <div><dt>${esc(name)}</dt><dd><ul class="chips">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></dd></div>`).join('')}
-    </dl>
-  </section>
-
-  <div class="wrap"><hr class="rule"></div>
-
-  <section class="wrap personal" aria-labelledby="personal-title">
-    <figure class="photo-frame luna">
-      ${img('luna', t.personal.lunaAlt, 'photo')}
-      ${pixel('heart', 'deco deco-tr', 2.5)}
-      <figcaption class="pet-tag">${pixel('paw', 'tag-paw', 2)}Luna</figcaption>
-    </figure>
-    <div class="personal-text">
-      <p class="eyebrow">${esc(t.personal.eyebrow)}</p>
-      <h2 id="personal-title">${esc(t.personal.heading)}</h2>
-      ${t.personal.text.map((p) => `<p>${esc(p)}</p>`).join('')}
+  <section class="wrap recommendations" id="recommendations" aria-labelledby="recs-title">
+    <p class="eyebrow">${esc(t.recommendations.eyebrow)}</p>
+    <h2 id="recs-title">${esc(t.recommendations.heading)}</h2>
+    <div class="quotes">${RECOMMENDATIONS.people.map((p) => `
+      <figure class="quote">
+        <blockquote lang="en"><p>${esc(p.quote)}</p></blockquote>${t.recommendations.translations ? `
+        <p class="quote-translation"><span>${esc(t.recommendations.translationLabel)}</span> ${esc(t.recommendations.translations[p.id])}</p>` : ''}
+        <figcaption><strong>${esc(p.name)}</strong><br>${esc(t.recommendations.roles[p.id])}<br><span class="quote-org">${esc(t.recommendations.orgs[p.id])}</span></figcaption>
+      </figure>`).join('')}
     </div>
-    ${pixel('heart', 'deco deco-corner', 4)}
-  </section>
-
-  <div class="wrap"><hr class="rule"></div>
-
-  <section class="wrap how" id="how-i-work" aria-labelledby="how-title">
-    <p class="eyebrow">${esc(t.how.eyebrow)}</p>
-    <h2 id="how-title">${esc(t.how.heading)}</h2>
-    <p class="how-intro">${esc(t.how.intro)}</p>
-    <ol class="how-steps">${t.how.steps.map(([title, text], i) => `
-      <li><span class="how-num" aria-hidden="true">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}
-    </ol>
-    <p class="how-curious">${esc(t.how.curious)}</p>
-    <p class="how-closing">${esc(t.how.closing)}</p>
+    <p class="quotes-more"><a href="${esc(RECOMMENDATIONS.url)}" target="_blank" rel="noopener">${esc(t.recommendations.more)}</a></p>
   </section>
 
   <div class="wrap"><hr class="rule"></div>
@@ -347,10 +314,6 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
       <h2 id="projects-title">${esc(t.projects.heading)}</h2>
       ${pixel('controller', 'deco deco-controller', 4)}
     </div>
-    <div class="cards">${cards}
-    </div>
-    <p class="note">${esc(t.projects.note)}</p>
-
     <article class="featured" id="web-testing-lab" aria-labelledby="featured-title">
       <div class="featured-body">
         <p class="featured-head"><span id="featured-title" class="featured-name">${esc(FEATURED.name)}</span><span class="status">${esc(f.status)}</span></p>
@@ -390,6 +353,11 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
       </div>
     </article>
 
+    <div class="cards">${cards}
+    </div>
+    <p class="note">${esc(t.projects.note)}</p>
+
+
     <article class="team" id="team-automations" aria-labelledby="team-title">
       <p class="eyebrow">${esc(t.team.eyebrow)}</p>
       <h3 id="team-title">${esc(t.team.heading)}</h3>
@@ -398,8 +366,8 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
       <ul class="team-list">${TEAM_AUTOMATIONS.map((a) => `
         <li class="team-card">
           <h4>${esc(a[code].name)}</h4>
-          ${flow(a[code].flow, { label: a[code].name })}
           <p class="team-why"><strong>${esc(x.why)}</strong> ${esc(a[code].why)}</p>
+          <details class="team-steps"><summary>${esc(x.showSteps)}</summary>${flow(a[code].flow, { label: a[code].name })}</details>
           <ul class="team-tools" aria-label="${esc(x.tools)}">${a.tools.map((tool) => `<li>${esc(tool)}</li>`).join('')}</ul>
           ${a.explain && EXPLAINERS[a.explain] ? `<p class="team-explain">${explainButton(a.explain, 'btn btn-ghost btn-sm')}</p>` : ''}
         </li>`).join('')}
@@ -409,8 +377,48 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
     <article class="skills-catalog" id="qa-skills-list" aria-labelledby="skills-catalog-title">
       <p class="eyebrow">${esc(sl.eyebrow)}</p>
       <h3 id="skills-catalog-title">${esc(sl.heading)}</h3>
-      <p class="skills-intro">${esc(sl.text)}</p>${skillGroup('any')}${skillGroup('games')}
+      <p class="skills-intro">${esc(sl.text)}</p>
+      <details class="skills-all" id="qa-skills-all"><summary>${esc(sl.open)}</summary>${skillGroup('any')}${skillGroup('games')}
+      </details>
     </article>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="wrap how" id="how-i-work" aria-labelledby="how-title">
+    <p class="eyebrow">${esc(t.how.eyebrow)}</p>
+    <h2 id="how-title">${esc(t.how.heading)}</h2>
+    <p class="how-intro">${esc(t.how.intro)}</p>
+    <ol class="how-steps">${t.how.steps.map(([title, text], i) => `
+      <li><span class="how-num" aria-hidden="true">${i + 1}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}
+    </ol>
+    <p class="how-curious">${esc(t.how.curious)}</p>
+    <p class="how-closing">${esc(t.how.closing)}</p>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="wrap skills" id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">${esc(t.skills.heading)}${pixel('sparkle', 'deco deco-inline')}</h2>
+    <dl class="skill-groups">${t.skills.groups.map(([name, items]) => `
+      <div><dt>${esc(name)}</dt><dd><ul class="chips">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></dd></div>`).join('')}
+    </dl>
+  </section>
+
+  <div class="wrap"><hr class="rule"></div>
+
+  <section class="wrap personal" aria-labelledby="personal-title">
+    <figure class="photo-frame luna">
+      ${img('luna', t.personal.lunaAlt, 'photo')}
+      ${pixel('heart', 'deco deco-tr', 2.5)}
+      <figcaption class="pet-tag">${pixel('paw', 'tag-paw', 2)}Luna</figcaption>
+    </figure>
+    <div class="personal-text">
+      <p class="eyebrow">${esc(t.personal.eyebrow)}</p>
+      <h2 id="personal-title">${esc(t.personal.heading)}</h2>
+      ${t.personal.text.map((p) => `<p>${esc(p)}</p>`).join('')}
+    </div>
+    ${pixel('heart', 'deco deco-corner', 4)}
   </section>
 
   <div class="wrap"><hr class="rule"></div>
@@ -754,6 +762,10 @@ export function renderPage(code, { base, siteUrl, path, sizes }) {
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!moved) restore(); });
   }
+
+  document.querySelectorAll('a[data-open]').forEach(function (a) {
+    a.addEventListener('click', function () { var d = document.getElementById(a.dataset.open); if (d) d.open = true; });
+  });
 
   // Smooth scrolling only for clicks inside the page, never for arriving on it.
   requestAnimationFrame(function () { document.documentElement.classList.add('smooth'); });

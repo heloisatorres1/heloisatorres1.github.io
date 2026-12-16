@@ -16,7 +16,7 @@ export const LOCALES = {
     description:
       'Portfolio of Heloisa Oller Torres, QA Test Lead and Senior QA with 6+ years in game QA: experience, games worked on, and public QA projects.',
     skip: 'Skip to content',
-    nav: { label: 'Sections', about: 'About', experience: 'Experience', how: 'How I work', projects: 'Projects', news: 'Updates', contact: 'Contact' },
+    nav: { label: 'Sections', about: 'About', experience: 'Experience', games: 'Games', recommendations: 'Recommendations', projects: 'Projects', how: 'How I work', skills: 'Skills', news: 'Updates', contact: 'Contact' },
     langSwitch: 'Language',
     hero: {
       eyebrow: 'QA Test Lead / Senior QA',
@@ -28,6 +28,7 @@ export const LOCALES = {
       resumeFile: 'resume/resume-heloisa-oller-torres-en.pdf',
       resumeHint: 'PDF, English',
       demo: 'Watch automation demo',
+      available: 'Open to work · Can start immediately',
       portraitAlt: 'Heloisa Oller Torres',
       expertiseLabel: 'Expertise',
       expertise: ['QA leadership', 'Exploratory testing', 'Automation', 'Performance', 'ISTQB CTFL'],
@@ -116,7 +117,7 @@ export const LOCALES = {
         ['Automate and prove', 'With the plan reviewed, I build the automation and QA tools with Claude. A test only counts when it passes reliably and fails when the bug is present, and it runs automatically in CI.'],
         ['Report with evidence', 'Every bug report has clear steps, expected and actual results, and evidence. Every release gets a clear recommendation, based on what was tested and the risks that remain.'],
       ],
-      curious: "I'm curious by nature: I love exploring new tools and new ways to use AI. That curiosity is what led me to build the projects below.",
+      curious: "I'm curious by nature: I love exploring new tools and new ways to use AI. That curiosity is what led me to build the projects above.",
       closing: "AI doesn't replace QA work. It speeds up the process and gives me better tools to raise quality.",
     },
     projects: {
@@ -154,6 +155,7 @@ export const LOCALES = {
       text: 'Twelve skills I created for Claude Code, built and tested with Claude. Three work on any software; the other nine test games in any engine. Every result comes with proof: screenshots, video, logs or the exact line of code.',
       groups: { any: 'Any software', games: 'Games' },
       link: 'View skill',
+      open: 'See all 12 skills',
       items: {
         'test-design': 'Reads a website, app, API, code or spec and suggests test cases (happy path, negative and edge cases) with named techniques, ranked by risk. It also suggests what to automate, a CI/CD plan and the tools. Nothing is built until I approve the cases and tools.',
         'root-cause-analysis': 'Takes one bug and finds the exact file and line that cause it. It proves the cause by switching it off, lists what else the same cause breaks, and adds a regression test that fails before the fix and passes after. Every conclusion has a confidence level.',
@@ -179,7 +181,7 @@ export const LOCALES = {
       play: 'Play the game',
       videoLabel: 'Video of the Playwright test playing a Medium level of Pixel Swarm, from the start of the level to the Level Complete pop-up.',
     },
-    explain: { open: 'Explain it', close: 'Close', mode: 'View', simple: 'Simple', technical: 'Technical', back: 'Back', next: 'Next', steps: 'Steps', tabs: 'Sections', walkthrough: 'Walkthrough', tools: 'Tools', github: 'View on GitHub', how: 'How it works', watch: 'Watch video', result: 'Real result', why: 'Why it mattered:' },
+    explain: { open: 'Explain it', close: 'Close', mode: 'View', simple: 'Simple', technical: 'Technical', back: 'Back', next: 'Next', steps: 'Steps', tabs: 'Sections', walkthrough: 'Walkthrough', tools: 'Tools', github: 'View on GitHub', how: 'How it works', watch: 'Watch video', result: 'Real result', why: 'Why it mattered:', showSteps: 'See the steps' },
     team: { eyebrow: 'Team workflow automations', heading: 'QA workflow automations', text: 'Slack, ClickUp, Zapier and Claude working together, so bugs reached the right people at the right time and nobody had to copy them by hand.', note: 'These examples are recreated with made-up data: the originals were internal to the team.' },
     news: { heading: 'Latest updates', eyebrow: "What's new in my projects", more: 'See it' },
     contact: {
@@ -197,7 +199,7 @@ export const LOCALES = {
     description:
       'Portfólio de Heloisa Oller Torres, QA Test Lead e Senior QA com mais de 6 anos em QA de jogos: experiência, jogos em que trabalhou e projetos públicos de QA.',
     skip: 'Pular para o conteúdo',
-    nav: { label: 'Seções', about: 'Sobre', experience: 'Experiência', how: 'Como trabalho', projects: 'Projetos', news: 'Novidades', contact: 'Contato' },
+    nav: { label: 'Seções', about: 'Sobre', experience: 'Experiência', games: 'Jogos', recommendations: 'Recomendações', projects: 'Projetos', how: 'Como trabalho', skills: 'Competências', news: 'Novidades', contact: 'Contato' },
     langSwitch: 'Idioma',
     hero: {
       eyebrow: 'QA Test Lead / Senior QA',
@@ -209,6 +211,7 @@ export const LOCALES = {
       resumeFile: 'resume/curriculo-heloisa-oller-torres-pt-BR.pdf',
       resumeHint: 'PDF, português',
       demo: 'Ver demo de automação',
+      available: 'Disponível para trabalho · Início imediato',
       portraitAlt: 'Heloisa Oller Torres',
       expertiseLabel: 'Especialidades',
       expertise: ['Liderança de QA', 'Testes exploratórios', 'Automação', 'Performance', 'ISTQB CTFL'],
@@ -252,10 +255,10 @@ export const LOCALES = {
         camila: 'Hoje na Netflix Games',
       },
       translations: {
-        kenneth: 'A Heloisa foi uma das profissionais de QA mais confiáveis com quem trabalhei na Fortis. Eu sempre podia contar com ela para assumir a responsabilidade e entregar um trabalho de alta qualidade, mesmo quando ela apoiava dois projetos de forma independente. … Ela foi uma das primeiras a adotar IA e automação de testes, experimentando novas abordagens em jogos Unity e jogos web.',
-        rodrigo: 'Tive o prazer de trabalhar de perto com ela na Fortis Games, onde colaborávamos com frequência no planejamento de releases e coordenávamos playtests internos, especialmente para funcionalidades multiplayer. Ela sempre demonstrou grande senioridade, equilibrando flexibilidade com avaliação cuidadosa de riscos, boas decisões e um cuidado genuíno com o seu time de QA. … Como produtor, sempre valorizei o quanto ela facilitava a nossa vida com comunicação clara, testes bem coordenados e documentação completa.',
-        guilherme: 'Ela sempre demonstrou dedicação, muita atenção aos detalhes e um sólido entendimento de processos. … A Heloisa é um ativo valioso para qualquer time, trazendo não só conhecimento técnico e uma abordagem estruturada ao trabalho, mas também uma mentalidade colaborativa e um compromisso genuíno em ajudar o time a ter sucesso.',
-        camila: 'A Heloisa é exatamente o que vejo quando penso em alguém que está prosperando, querendo crescer a cada passo e conseguindo. Ela é humilde e uma das pessoas mais gentis que já conheci. … Todo time teria sorte de tê-la, e as pessoas vão aprender muito com a Helo.',
+        kenneth: 'A Heloisa foi uma das profissionais de QA mais confiáveis com quem trabalhei na Fortis. … Ela foi uma das primeiras a adotar IA e automação de testes, experimentando novas abordagens em jogos Unity e jogos web.',
+        rodrigo: 'Ela sempre demonstrou grande senioridade, equilibrando flexibilidade com avaliação cuidadosa de riscos, boas decisões e um cuidado genuíno com o seu time de QA.',
+        guilherme: 'A Heloisa é um ativo valioso para qualquer time, trazendo não só conhecimento técnico e uma abordagem estruturada ao trabalho, mas também uma mentalidade colaborativa e um compromisso genuíno em ajudar o time a ter sucesso.',
+        camila: 'Ela é humilde e uma das pessoas mais gentis que já conheci. … Todo time teria sorte de tê-la, e as pessoas vão aprender muito com a Helo.',
       },
     },
     games: {
@@ -304,7 +307,7 @@ export const LOCALES = {
         ['Automatizo e comprovo', 'Com o plano revisado, construo a automação e ferramentas de QA com o Claude. Um teste só vale quando passa de forma estável e falha quando o bug existe, e ele roda automaticamente no CI.'],
         ['Reporto com evidências', 'Cada reporte de bug tem passos claros, resultado esperado e obtido, e evidências. Cada release recebe uma recomendação clara, baseada no que foi testado e nos riscos que restam.'],
       ],
-      curious: 'Sou curiosa por natureza: adoro explorar novas ferramentas e novas formas de usar IA. Foi essa curiosidade que me levou a criar os projetos abaixo.',
+      curious: 'Sou curiosa por natureza: adoro explorar novas ferramentas e novas formas de usar IA. Foi essa curiosidade que me levou a criar os projetos acima.',
       closing: 'A IA não substitui o trabalho de QA. Ela acelera o processo e me dá ferramentas melhores para elevar a qualidade.',
     },
     projects: {
@@ -342,6 +345,7 @@ export const LOCALES = {
       text: 'Doze skills que criei para o Claude Code, construídas e testadas com o Claude. Três funcionam em qualquer software; as outras nove testam jogos em qualquer engine. Todo resultado vem com prova: capturas de tela, vídeo, logs ou a linha exata do código.',
       groups: { any: 'Qualquer software', games: 'Jogos' },
       link: 'Ver skill',
+      open: 'Ver as 12 skills',
       items: {
         'test-design': 'Lê um site, app, API, código ou especificação e sugere casos de teste (caminho feliz, negativos e casos de borda) com técnicas nomeadas, ordenados por risco. Também sugere o que automatizar, um plano de CI/CD e as ferramentas. Nada é construído até eu aprovar os casos e as ferramentas.',
         'root-cause-analysis': 'Recebe um bug e encontra o arquivo e a linha exatos que o causam. Prova a causa desligando-a, lista o que mais a mesma causa quebra e adiciona um teste de regressão que falha antes da correção e passa depois. Cada conclusão tem um nível de confiança.',
@@ -367,7 +371,7 @@ export const LOCALES = {
       play: 'Jogar o jogo',
       videoLabel: 'Vídeo do teste em Playwright jogando uma fase Média do Pixel Swarm, do início da fase até o pop-up de Level Complete.',
     },
-    explain: { open: 'Explicar', close: 'Fechar', mode: 'Visão', simple: 'Simples', technical: 'Técnica', back: 'Voltar', next: 'Próximo', steps: 'Etapas', tabs: 'Seções', walkthrough: 'Passo a passo', tools: 'Ferramentas', github: 'Ver no GitHub', how: 'Como funciona', watch: 'Ver vídeo', result: 'Resultado real', why: 'Por que importava:' },
+    explain: { open: 'Explicar', close: 'Fechar', mode: 'Visão', simple: 'Simples', technical: 'Técnica', back: 'Voltar', next: 'Próximo', steps: 'Etapas', tabs: 'Seções', walkthrough: 'Passo a passo', tools: 'Ferramentas', github: 'Ver no GitHub', how: 'Como funciona', watch: 'Ver vídeo', result: 'Resultado real', why: 'Por que importava:', showSteps: 'Ver as etapas' },
     team: { eyebrow: 'Automações do time', heading: 'Automações de fluxo de QA', text: 'Slack, ClickUp, Zapier e Claude trabalhando juntos, para os bugs chegarem às pessoas certas na hora certa sem ninguém copiar nada à mão.', note: 'Estes exemplos foram recriados com dados fictícios: os originais eram internos do time.' },
     news: { heading: 'Novidades', eyebrow: 'O que há de novo nos meus projetos', more: 'Ver' },
     contact: {
@@ -416,8 +420,8 @@ export const NEWS = [
     date: '2026-11-25',
     project: 'Pixel Swarm',
     href: '#automation-demo',
-    en: { title: 'Playwright end-to-end test', text: 'A TypeScript test, built with Claude, that plays a Medium level of Pixel Swarm through real clicks and checks the win. Watch the video and open the full test report at the top of this page.' },
-    'pt-BR': { title: 'Teste end-to-end com Playwright', text: 'Um teste em TypeScript, criado com o Claude, que joga uma fase Média do Pixel Swarm com cliques reais e confere a vitória. Veja o vídeo e abra o relatório completo no topo desta página.' },
+    en: { title: 'Playwright end-to-end test', text: 'A TypeScript test, built with Claude, that plays a Medium level of Pixel Swarm through real clicks and checks the win. Watch the video and open the full test report in the Projects section.' },
+    'pt-BR': { title: 'Teste end-to-end com Playwright', text: 'Um teste em TypeScript, criado com o Claude, que joga uma fase Média do Pixel Swarm com cliques reais e confere a vitória. Veja o vídeo e abra o relatório completo na seção Projetos.' },
   },
   {
     date: '2026-11-24',
@@ -464,10 +468,10 @@ export const FEATURED = {
 export const RECOMMENDATIONS = {
   url: 'https://www.linkedin.com/in/heloisa-torres-94250814a/details/recommendations/',
   people: [
-    { id: 'kenneth', name: 'Kenneth Kwan', quote: 'Heloisa was one of the most reliable QA professionals I worked with at Fortis. I could always count on her to take ownership and deliver high-quality work, even when she was supporting two projects independently. … She was one of our earliest adopters of AI and test automation, experimenting with new approaches across both Unity and web-based games.' },
-    { id: 'rodrigo', name: 'Rodrigo Copello', quote: 'I had the pleasure of working closely with her at Fortis Games, where we regularly collaborated on release planning and coordinated internal playtests, especially for multiplayer features. She consistently demonstrated great seniority, balancing flexibility with thoughtful risk assessment, sound decision-making, and genuine care for her QA team. … As a producer, I always appreciated how much easier she made our lives through clear communication, well-coordinated testing, and thorough documentation.' },
-    { id: 'guilherme', name: 'Guilherme Evangelista Silva', quote: 'She has consistently demonstrated dedication, strong attention to detail, and a solid understanding of processes. … Heloisa is a valuable asset to any team, bringing not only technical knowledge and a structured approach to her work, but also a collaborative mindset and a genuine commitment to helping the team succeed.' },
-    { id: 'camila', name: 'Camila Debiazzi', quote: "Heloisa is exactly what I see when I think of someone thriving, wanting to grow in every step she takes, and succeeding at it. She's humble, and she's one of the kindest person I've ever met. … Every team would be lucky to have her and people will learn so much from Helo." },
+    { id: 'kenneth', name: 'Kenneth Kwan', quote: 'Heloisa was one of the most reliable QA professionals I worked with at Fortis. … She was one of our earliest adopters of AI and test automation, experimenting with new approaches across both Unity and web-based games.' },
+    { id: 'rodrigo', name: 'Rodrigo Copello', quote: 'She consistently demonstrated great seniority, balancing flexibility with thoughtful risk assessment, sound decision-making, and genuine care for her QA team.' },
+    { id: 'guilherme', name: 'Guilherme Evangelista Silva', quote: 'Heloisa is a valuable asset to any team, bringing not only technical knowledge and a structured approach to her work, but also a collaborative mindset and a genuine commitment to helping the team succeed.' },
+    { id: 'camila', name: 'Camila Debiazzi', quote: "She's humble, and she's one of the kindest person I've ever met. … Every team would be lucky to have her and people will learn so much from Helo." },
   ],
 };
 
